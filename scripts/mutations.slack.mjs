@@ -1,0 +1,223 @@
+const slack = "packages/adapters/slack/src";
+const contract = "adapters/slack/src/conformance";
+const repeating = "adapters/slack/src/repeating";
+const words = "adapters/slack/src/words";
+const answers = "adapters/slack/src/sending/answers";
+const request = "adapters/slack/src/sending/toRequest";
+
+/** What somebody can get wrong between Pong and Slack. `noticed` lists the tests that have to see it. */
+export const mutations = [
+  {
+    bug: "Slack: the SDK may repeat a request by itself, so a message is there several times",
+    file: `${slack}/makeClient.ts`,
+    before: "if (retries !== 0 || waits) {",
+    after: "if (waits) {",
+    noticed: [repeating],
+  },
+  {
+    bug: "Slack: the SDK may wait by itself when Slack has enough",
+    file: `${slack}/makeClient.ts`,
+    before: "if (retries !== 0 || waits) {",
+    after: "if (retries !== 0) {",
+    noticed: [repeating],
+  },
+  {
+    bug: "Slack: the settings ask for one more try",
+    file: `${slack}/SETTINGS.ts`,
+    before: "retries: 0",
+    after: "retries: 1",
+    noticed: [contract, repeating],
+  },
+  {
+    bug: "Slack: what the app threw is in the log, with the token",
+    file: `${slack}/makeClient.ts`,
+    before: `  } catch {
+    return useless("The client of Slack cannot be made. Is its token right?");`,
+    after: `  } catch (error) {
+    return useless(\`\${error}\`);`,
+    noticed: [repeating],
+  },
+  {
+    bug: "Slack: a broken connection counts as nothing sent, so the message is there twice",
+    file: `${slack}/sending/hasLeft.ts`,
+    before: '"UND_ERR_CONNECT_TIMEOUT",',
+    after: '"UND_ERR_CONNECT_TIMEOUT",\n  "UND_ERR_SOCKET",',
+    noticed: [contract, repeating, answers],
+  },
+  {
+    bug: "Slack: a request that never left counts as a doubt, and the message is lost",
+    file: `${slack}/sending/judgeFailure.ts`,
+    before: "if (!hasLeft(error)) {",
+    after: "if (code === null) {",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a token with a line break counts as a doubt, and the message is lost",
+    file: `${slack}/sending/hasLeft.ts`,
+    before: 'message.startsWith("Headers.")',
+    after: 'message.startsWith("Heading.")',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: too many messages means that they are lost",
+    file: `${slack}/sending/judgeFailure.ts`,
+    before: 'code === "slack_webapi_rate_limited_error"',
+    after: 'code === "slack_webapi_rate_limit"',
+    noticed: [contract, answers],
+  },
+  {
+    bug: "Slack: the time that Slack names is ignored",
+    file: `${slack}/sending/judgeFailure.ts`,
+    before: "`${retryAfter}s`",
+    after: '"1s"',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: too many messages without a time counts as a doubt",
+    file: `${slack}/sending/judgeFailure.ts`,
+    before: 'typeof message === "string" && message.startsWith(NO_TIME)',
+    after: "message === NO_TIME",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: something in between broke, and the message is posted again",
+    file: `${slack}/sending/judgeFailure.ts`,
+    before: "if (statusCode < 500) {",
+    after: "if (statusCode < 600) {",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: an answer that is no JSON counts as refused, and all of it is in the log",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: "if (!WORD.test(word)) {",
+    after: 'if (word === "null") {',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: it broke in the middle, and Pong claims that it refused",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: "if (UNKNOWN.has(word)) {",
+    after: 'if (word === "null") {',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a wrong token loses every message",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: "if (ACCOUNT.has(word)) {",
+    after: 'if (word === "null") {',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: nobody hears that the token is wrong",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: '{ status: "busy", because: new Error(`Slack: ${word}`) }',
+    after: '{ status: "busy" }',
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a channel that is gone is only called refused",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: "if (GONE.has(word)) {",
+    after: 'if (word === "null") {',
+    noticed: [contract, answers],
+  },
+  {
+    bug: "Slack: more than one message in a second for one channel",
+    file: `${slack}/slack.ts`,
+    before: 'address: "1/s", ',
+    after: "",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: what somebody typed calls the whole channel",
+    file: `${slack}/sending/escapeText.ts`,
+    before: '.replaceAll("<", "&lt;")',
+    after: "",
+    noticed: [words],
+  },
+  {
+    bug: "Slack: what somebody typed can be a sign that was replaced already",
+    file: `${slack}/sending/escapeText.ts`,
+    before: '.replaceAll("&", "&amp;")',
+    after: "",
+    noticed: [words, request],
+  },
+  {
+    bug: "Slack: a title with two lines is not bold",
+    file: `${slack}/sending/toWords.ts`,
+    before: "escapeText(toLine(title))",
+    after: "escapeText(title)",
+    noticed: [words],
+  },
+  {
+    bug: "Slack: a message without a text has an empty line",
+    file: `${slack}/sending/toWords.ts`,
+    before: '.filter((line) => line !== "")',
+    after: "",
+    noticed: [words],
+  },
+  {
+    bug: "Slack: news with blocks have no way to leave",
+    file: `${slack}/sending/toRequest.ts`,
+    before: "if (blocks.length === 0) {",
+    after: "if (text !== null) {",
+    noticed: [request],
+  },
+  {
+    bug: "Slack: a channel in the content decides who gets it",
+    file: `${slack}/sending/toRequest.ts`,
+    before: "  address,\n  content: { text, blocks = [] },",
+    after:
+      "  address: known,\n  content: { text, blocks = [], channel: address = known },",
+    noticed: [request],
+  },
+  {
+    bug: "Slack: news with a list of no blocks have no way to leave",
+    file: `${slack}/sending/toRequest.ts`,
+    before: "if (blocks.length === 0) {",
+    after: "if (blocks.length === -1) {",
+    noticed: [request],
+  },
+  {
+    bug: "Slack: half an emoji stops a message",
+    file: `${slack}/sending/toRequest.ts`,
+    before: "const words = toWhole(text);",
+    after: "const words = text;",
+    noticed: [words],
+  },
+  {
+    bug: "Slack: the SDK prints a token that is broken in the middle",
+    file: `${slack}/makeClient.ts`,
+    before: "if (!isReadable) {",
+    after: "if (isReadable === null) {",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a token from a file with a line break at its end does not work",
+    file: `${slack}/makeClient.ts`,
+    before: "[\\x21-\\x7e]+\\s*$/",
+    after: "[\\x21-\\x7e]+$/",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a certificate that nobody trusts counts as a doubt, and the message is lost",
+    file: `${slack}/sending/hasLeft.ts`,
+    before: " || UNTRUSTED.has(code)",
+    after: "",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: a workspace that moves loses every message",
+    file: `${slack}/sending/judgeAnswer.ts`,
+    before: '  "team_added_to_org",\n',
+    after: "",
+    noticed: [answers],
+  },
+  {
+    bug: "Slack: every plugin hears who got a message",
+    file: `${slack}/slack.ts`,
+    before: 'status: "submitted", id: ts',
+    after: 'status: "submitted", id: `${message.address}:${ts}`',
+    noticed: [repeating],
+  },
+];
