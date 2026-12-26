@@ -1,0 +1,60 @@
+{
+  "name": "@priemskiyyy/pong-resend",
+  "version": "0.0.0",
+  "description": "Resend for Pong: emails with React Email, many in one request, and a webhook that says what arrived.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/adapters/resend"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "@types/react": "*",
+    "resend": "^6.32.0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/pong": "workspace:*",
+    "@types/react": "19.3.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-email": "6.11.21",
+    "resend": "6.51.0"
+  },
+  "keywords": [
+    "notifications",
+    "email",
+    "resend",
+    "react-email",
+    "webhook",
+    "typescript",
+    "pong"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
