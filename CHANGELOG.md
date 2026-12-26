@@ -1,0 +1,44 @@
+# Changelog
+
+Nothing has been published yet.
+
+## Unreleased
+
+- The public types, checked by more than 200 mistakes that do not compile, against the real Zod 4, Valibot, ArkType, `react-email` 6, `ts-pattern` and `effect` 4.
+- `PongError`, with a `code` to branch on.
+- A notification that was given to `serve()` without a feature does not compile, and the message says what to write.
+- The core, in memory: `Pong`, `serve`, sending in a transaction, groups, `unless`, planning and moving, `again`, `cancel`, `seen`, `explain`, `broadcast`, an inbox, settings, `forget`, a worker, and confirmations of a provider. The plugins `preferences`, `consent`, `secrets`, `quietHours`, `limits` and `analytics`, and `plugin` for your own.
+- `memory()`, a store that behaves like a database with transactions and locks, and forgets everything with the process.
+- `@priemskiyyy/pong-postgres`: `postgres({ pool })` for `pg`, `postgres({ sql })` for postgres.js and `postgres({ db, sql })` for Drizzle, with `migrate()` and `history`, which is 30 days if you say nothing.
+- `batch` of a channel: what is due together goes out in one request, and after a doubt exactly the same request comes again. What does not stand in a batch, such as an email with an attachment, goes alone: `fits` says so.
+- `@priemskiyyy/pong-resend`: `resend()` for emails with React Email, and `resendWebhook()` for what became of them.
+- Several addresses for one person and channel, such as every phone, and `gone` in `people`, which hears of a dead one.
+- `confirms: { after, check }`, for a provider that has to be asked later what became of a message.
+- A channel with `confirms` has to give the `id` of what it sent, or it does not compile. `Answer<"webhook">` is that answer.
+- `@priemskiyyy/pong-expo`: `expo()` for pushes to every phone, with receipts.
+- `now` in `access`, `relevant` and `content`: the clock that Pong uses, so a test, a plan and the preview show the right time.
+- `person().settings()` holds only what this kind of person can switch, also in `all`.
+- `to.who` in `quietHours`, in plugins and in every event: the kind of person. `Recipient<typeof people>`, `Moment<typeof people>` and `PongEvent<typeof people>` know the ids, and a plugin that was made for other people does not compile.
+- `createTestPong`, `testStore` and `testChannel`, from `@priemskiyyy/pong/testing`.
+- `@priemskiyyy/pong/development`: `development()` runs the real engine on your computer and sends nothing, with a page, `/outbox.json` and a clock that skips. `createPreview()` is a page with every notification on every channel and in every language.
+- `plan()` on every notification: when each channel would go, and why not. `timeline()` of a test world: what happened, line by line.
+- Examples for every notification with `ExamplesOf`, and `testNotifications`, which renders them all, also without the fields that may be missing.
+- `pong.lock.json`, `checkLock` and `pong check`: what the next deploy would lose.
+- The command `pong` with `check`, `explain` and `preview`, each with `--json`.
+- `served.respond(request, { as })`: one route that answers the hooks of an app, for the person that your session names.
+- `@priemskiyyy/pong-react`: `createPongReact()` with `useInbox` and `useSettings`, and `listSettings()` with a title for every switch, or it does not compile.
+- `opens: "page"` of a channel: `send` gets the page of the app instead of its link, with only the fields that its schema takes.
+- `@priemskiyyy/pong-chime`: `chime()` for pushes that open the right page of an app with Chime.
+- `sendWithExpo()` of `@priemskiyyy/pong-expo`: pushes that carry data of your own.
+- `@priemskiyyy/pong/effect`: `Pong`, `entity` and `secret` for an app with Effect 4. `class Notify extends pong.Service<Notify>()("Notify", { chat }) {}` is `serve()` as a service. A send joins the transaction around it, a missing service does not compile, and the worker is a layer. Failures are `PongFailure`.
+- `plugin` of `@priemskiyyy/pong/effect`, for a plugin of your own whose functions answer with an Effect. What it needs shows up in the type of the layer and of the worker.
+- What was made with `entity`, `plugin` or `Pong` of the Effect entry does not compile in a `Pong` of the core.
+- `PongSql` of `@priemskiyyy/pong-postgres/effect`: the store on the `SqlClient` that the app has. `PongStore.memory` is the one for tests.
+- `@priemskiyyy/pong-slack`: `slack()` for messages in a channel of Slack, at most one in a second and never twice.
+- `@priemskiyyy/pong-twilio`: `twilio()` for SMS, also with a code in them, and `twilioWebhook()` for what became of them.
+- `@priemskiyyy/pong-opentelemetry`: `opentelemetry({ api })`. A delivery is a span in the trace of the request that sent it, also days later and on another server.
+- `at: { on: "2026-03-03", time: "09:00" }`: that day, at nine where the person is. For whom that is over, it goes out now.
+- `explain({ to })` without a field of the data: everything of this notification that somebody got.
+- `unwanted`, for whoever told the provider before that they want no more of it: an answer of `send`, a word of `confirm`, and a reason in `explain`. The next message does not try this channel, with or without `preferences()`. `twilio()` says it after "STOP", and a second number of the same person still gets SMS.
+- A documentation site, with a reference that is made from the types, and a page that says what was run and what was not.
+- Eight skills for coding agents: `declare-notifications`, `test-notifications`, `preview-notifications`, `change-notifications`, `explain-deliveries`, `write-channel`, `use-with-effect` and `build-inbox`, and an `llms.txt`.
