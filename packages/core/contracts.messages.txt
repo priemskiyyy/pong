@@ -1,0 +1,500 @@
+src/contracts/data.contracts.ts
+  a date is a string in a database: z.iso.datetime()
+    TS2375 Type 'ZodDate' is not assignable to type 'ZodDate & Hint<"This waits in a database, so what goes in must be pl ... form it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type '_ZodDate<$ZodDateInternals<Date>>' but required in type 'Hint<"This waits in a database, so what goes in must be plain data. For a date, take a string and transform it">'.
+  a function cannot wait in a database
+    TS2375 Type 'ZodCustom<() => void, () => void>' is not assignable to type 'ZodCustom<() => void, () => void> & Hint<" ... form it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodCustom<() => void, () => void>' but required in type 'Hint<"This waits in a database, so what goes in must be plain data. For a date, take a string and transform it">'.
+src/contracts/devices.contracts.ts
+  one of the phones is a number
+    TS2322 Type '(ids: UserId[]) => Promise<{ id: string & z.core.$brand<"UserId">; addresses: { push: ({ token: string;  ... : Channel<string & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>[]>)'.
+      Type 'number' is not assignable to type 'string'.
+  dead emails would arrive here, too
+    TS2322 Type '(ids: UserId[]) => Promise<{ id: string & z.core.$brand<"UserId">; addresses: { push: { token: string; } ... : Channel<string & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>[]>)'.
+      Property 'token' is missing in type 'String & $brand<"Email">' but required in type '{ token: string; }'.
+  an email has no token
+    TS2339 Property 'token' does not exist on type 'string | (string & $brand<"Email">) | (string & $brand<"Phone">) | (string & $brand<"UserId">)'.
+      Property 'token' does not exist on type 'string'.
+  this channel would get all phones in one address, and then nobody knows which one is dead
+    TS2322 Type '(ids: UserId[]) => Promise<{ id: string & z.core.$brand<"UserId">; addresses: { tokens: string[]; }; loc ... ...args: never[]) => Promise<Reached<{ tokens: Channel<string[], { title: string; }, "never", "never", "link">; }>[]>)'.
+      Type 'string' is not assignable to type 'Hint<"The address of a channel is one of them, not a list. people may return a list of them for each person">'.
+src/contracts/examples.contracts.ts
+  a new notification without an example
+    TS2741 Property 'incomingCall' is missing in type '{ newMessage: [{ data: { message: { id: string & $brand<"MessageId ... ng & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "push">; }>[]]; }'.
+  an empty list is no example
+    TS2322 Type '[]' is not assignable to type '[Example<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"U ... Id">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "email" | "inbox" | "push">; }>[]]'.
+      Source has 0 element(s) but target requires 1.
+  nobody serves it any more
+    TS2353 Object literal may only specify known properties, and 'oldMessage' does not exist in type '{ readonly newMessa ... ng & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "push">; }>[]]; }'.
+  message and room are entities, and nothing says what they would load
+    TS2322 Type '{ data: { message: { id: string & $brand<"MessageId">; text: string; from: { name: string; }; }; room: { ... serId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "email" | "inbox" | "push">; }>'.
+      Property 'loaded' is missing in type '{ data: { message: { id: string & $brand<"MessageId">; text: string; fro ... itiesOf<{ message: Entity<string & $brand<"MessageId">, Message>; room: Entity<string & $brand<"RoomId">, Room>; }>; }'.
+  a room has a name, too
+    TS2741 Property 'name' is missing in type '{ id: string & $brand<"RoomId">; }' but required in type 'Room'.
+  the id of an order where the one of a room belongs
+    TS2322 Type '{ id: string & $brand<"OrderId">; }' is not assignable to type '{ id: string & $brand<"RoomId">; }'.
+      Property 'RoomId' is missing in type '{ OrderId: true; }' but required in type '{ RoomId: true; }'.
+  a code has no entity, so nothing is loaded
+    TS2353 Object literal may only specify known properties, and 'attempt' does not exist in type 'Hint<"This notification has no entities, so nothing is loaded">'.
+  an invitation goes to a guest, and there is none
+    TS2741 Property 'guest' is missing in type '{ user: User[]; team: { id: string & $brand<"TeamId">; locale: string; zo ... { id: string & $brand<"Email">; locale: string; zone: string; addresses: { email: string & $brand<"Email">; }; }[]; }>'.
+  a language that this app does not have
+    TS2322 Type '"fr"' is not assignable to type '"en" | "uk"'.
+src/contracts/foreign.contracts.ts
+  urgent or not: whether it may wait and be grouped would be open
+    TS2322 Type 'Notification<{ kind: "activity" | "urgent"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => P ...  string; }, "never", "never", "link">; }, "push">; }> & Hint<"One notification has one kind. Write two notifications">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity" | "urgent"; who: "user"; read: (ids: (st ... "never", "link">; }, "push">; }>' but required in type 'Hint<"One notification has one kind. Write two notifications">'.
+  a user or a team: who has the address would be open
+    TS2322 Type 'Notification<{ kind: "activity"; who: "team" | "user"; read: ((ids: (string & $brand<"UserId">)[]) => Pr ... , "never", "never", "link">; }, "push">; }> & Hint<"One notification has one kind of person. Write two notifications">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "team" | "user"; read: ((ids: (str ... link">; }, "push">; }>' but required in type 'Hint<"One notification has one kind of person. Write two notifications">'.
+  news, but this Pong has no consent()
+    TS2322 Type 'Notification<{ kind: "news"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ addres ... : string; link: string; }, "never", "never", "link">; }, "email">; }> & Hint<"Add consent() to plugins to serve news">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "news"; who: "user"; read: (ids: (string & $brand<" ... g; }, "never", "never", "link">; }, "email">; }>' but required in type 'Hint<"Add consent() to plugins to serve news">'.
+  a secret, but this Pong has no secrets()
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ ad ... ng; link: string; }, "never", "never", "link">; }, "email">; }> & Hint<"Add secrets() to plugins to serve a secret()">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... "never", "never", "link">; }, "email">; }>' but required in type 'Hint<"Add secrets() to plugins to serve a secret()">'.
+  its sms takes other content, and may not carry a code
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ ad ... ever", "never", "link">; }, "sms">; }> & Hint<"\"sms\" is another channel here than where this notification was made">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... ">; }, "sms">; }>' but required in type 'Hint<"\"sms\" is another channel here than where this notification was made">'.
+  its users have no phone and no push, so they are other people
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ ad ... ever", "link">; }, "push">; }> & Hint<"people.user returns something else here than where this notification was made">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... ush">; }>' but required in type 'Hint<"people.user returns something else here than where this notification was made">'.
+  a function that looks like one is not a notification
+    TS2322 Type '() => void' is not assignable to type 'Notification'.
+src/contracts/handle.contracts.ts
+  optional, but still text
+    TS2322 Type 'number' is not assignable to type 'string'.
+  the message is not optional
+    TS2345 Argument of type '{ to: { id: UserId; name: string; }; note: string; }' is not assignable to parameter of type ... d: string & $brand<"MessageId">; }; note?: string | undefined; tone?: string | undefined; size?: string | undefined; }'.
+      Property 'message' is missing in type '{ to: { id: UserId; name: string; }; note: string; }' but required in t ... d: string & $brand<"MessageId">; }; note?: string | undefined; tone?: string | undefined; size?: string | undefined; }'.
+  whose welcome?
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ to: { id: string & $brand<"UserId">; }; }'.
+      Property 'to' is missing in type '{}' but required in type '{ to: { id: string & $brand<"UserId">; }; }'.
+  whose message?
+    TS2345 Argument of type '{ room: { id: RoomId; }; }' is not assignable to parameter of type '{ to: { id: string & $brand<"UserId">; }; message?: { id: string & $brand<"MessageId">; }; room?: { id: string & $brand<"RoomId">; }; }'.
+      Property 'to' is missing in type '{ room: { id: RoomId; }; }' but required in type '{ to: { id: string & $brand<"UserId">; }; message?: { id: string & $brand<"MessageId">; }; room?: { id: string & $brand<"RoomId">; }; }'.
+  perhaps nobody
+    TS2322 Type '{ id: string & $brand<"UserId">; name: string; } | undefined' is not assignable to type '{ id: string & $brand<"UserId">; }'.
+      Type 'undefined' is not assignable to type '{ id: string & $brand<"UserId">; }'.
+  perhaps nobody: without `to`, it would be cancelled for everybody
+    TS2379 Argument of type '{ to: { id: UserId; name: string; } | undefined; room: { id: RoomId; }; }' is not assignable ... d">; }; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type 'undefined' is not assignable to type 'never'.
+src/contracts/lock.contracts.ts
+  without the file, everything would be new and nothing would break
+    TS2345 Argument of type '{ examples: { chat: { newMessage: [{ data: { message: { id: string & $brand<"MessageId">; te ... le: string; text: string; link: string; }, "never", "never", "link">; }, "email">; }>[]]; }; }; lock: object | null; }'.
+      Property 'lock' is missing in type '{ examples: { chat: { newMessage: [{ data: { message: { id: string & $bran ... le: string; text: string; link: string; }, "never", "never", "link">; }, "email">; }>[]]; }; }; lock: object | null; }'.
+  the text of a file is not read yet
+    TS2322 Type 'string' is not assignable to type 'object'.
+  the orders have no examples
+    TS2741 Property 'orders' is missing in type '{ account: { signInCode: [{ data: { attempt: { id: string; }; code: stri ...  $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "email">; }>[]]; }; }'.
+  each list has reasons of its own, and "gone" breaks
+    TS2367 This comparison appears to be unintentional because the types '"new" | "new-channel" | "new-data" | "renamed"' and '"gone"' have no overlap.
+  a name can be missing in a file
+    TS2532 Object is possibly 'undefined'.
+src/contracts/notification.contracts.ts
+  who may see it? nobody said
+    TS2345 Argument of type '{ kind: "activity"; to: "user"; data: { room: Entity<string & z.core.$brand<"RoomId">, Room> ...  & $brand<"RoomId">, Room>; }, "push"> & { data: WithoutEffects<{ room: Entity<string & $brand<"RoomId">, Room>; }>; }'.
+      Property 'access' is missing in type '{ kind: "activity"; to: "user"; data: { room: Entity<string & z.core.$br ... }, "news" | "preferences" | "secrets", "activity", "user", { room: Entity<string & $brand<"RoomId">, Room>; }, "push">'.
+  how does it get there? nobody said
+    TS2345 Argument of type '{ readonly kind: "activity"; readonly to: "user"; readonly data: { readonly message: Entity< ...  message: Entity<string & $brand<"MessageId">, Message>; readonly room: Entity<string & $brand<"RoomId">, Room>; }>; }'.
+      Property 'channels' is missing in type '{ readonly kind: "activity"; readonly to: "user"; readonly data: { rea ... Entity<string & $brand<"MessageId">, Message>; readonly room: Entity<string & $brand<"RoomId">, Room>; }, PropertyKey>'.
+  a list of channels, but an empty one
+    TS2322 Type '{}' is not assignable to type 'Hint<"Name at least one channel, for example { push: \"now\" }"> & {} & { ... : string; locale: "en" | "uk"; zone: string; }, "activity">, "activity", never, "news" | "preferences" | "secrets">; }'.
+      Property '[hint]' is missing in type '{}' but required in type 'Hint<"Name at least one channel, for example { push: \"now\" }">'.
+  no such kind
+    TS2820 Type '"urgnt"' is not assignable to type 'Kind'. Did you mean '"urgent"'?
+  nobody knows who that is
+    TS2322 Type '"admin"' is not assignable to type '"guest" | "team" | "user"'.
+  a sign-in code that waits for the next one
+    TS2353 Object literal may only specify known properties, and 'by' does not exist in type 'Hint<"Only kind: \"activity\" can be grouped">'.
+  a time without a unit
+    TS2322 Type '"5"' is not assignable to type '`${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  a typo in the content
+    TS2339 Property 'nmae' does not exist on type 'Room'.
+  a message opens no room
+    TS2345 Argument of type 'Message' is not assignable to parameter of type '{ id: string & $brand<"RoomId">; }'.
+      Property 'RoomId' is missing in type '{ MessageId: true; }' but required in type '{ RoomId: true; }'.
+  a push cannot open a page that is not in the app
+    TS2322 Type 'Link' is not assignable to type 'Page | Hint<"\"push\" can only open a page of the app, not a link()">'.
+      Type 'String & { [brand]: "link"; }' is missing the following properties from type '{ type: string; data: object; }': type, data
+  a room is not a message
+    TS2345 Argument of type 'Room' is not assignable to parameter of type '{ id: string & $brand<"MessageId">; }'.
+      Property 'MessageId' is missing in type '{ RoomId: true; }' but required in type '{ MessageId: true; }'.
+  `count` is a word of Pong
+    TS2375 Type 'ZodNumber' is not assignable to type 'ZodNumber & Hint<"\"count\" is a word of Pong. Give this field another name">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type '_ZodNumber<$ZodNumberInternals<number>>' but required in type 'Hint<"\"count\" is a word of Pong. Give this field another name">'.
+  `now` is a word of Pong
+    TS2375 Type 'ZodISODateTime' is not assignable to type 'ZodISODateTime & Hint<"\"now\" is a word of Pong. Give this field another name">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Property '[hint]' is missing in type 'ZodISODateTime' but required in type 'Hint<"\"now\" is a word of Pong. Give this field another name">'.
+  the time is never the same, so everything would be new
+    TS2339 Property 'now' does not exist on type '{ message: { id: string & $brand<"MessageId">; }; room: { id: string & $brand<"RoomId">; }; }'.
+  an email needs a subject
+    TS2322 Type '() => { body: null; }' is not assignable to type 'OwnContent<Channel<string & $brand<"Email">, EmailCont ...  & $brand<"UserId">; }; id: string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }, "activity">'.
+      Property 'subject' is missing in type '{ body: null; }' but required in type 'EmailContent'.
+  unique by something that is not there
+    TS2339 Property 'comment' does not exist on type '{ message: { id: string & $brand<"MessageId">; }; room: { id: string & $brand<"RoomId">; }; }'.
+  news says how to leave, other messages have nothing to leave
+    TS2339 Property 'unsubscribe' does not exist on type '{ message: Message; room: Room; to: { addresses: { push: { toke ... e: string; locale: "en" | "uk"; zone: string; }; now: Date; count: number; all: { message: Message; room: Room; }[]; }'.
+  five, but in what time?
+    TS2741 Property 'within' is missing in type '{ max: number; }' but required in type '{ max: number; within: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+  still true? a typo
+    TS2339 Property 'opne' does not exist on type 'Message'.
+src/contracts/person.contracts.ts
+  only codes go by sms, and nobody can switch those off
+    TS2339 Property 'sms' does not exist on type '{ email: boolean; inbox: boolean; push: boolean; }'.
+  the alerts of a team are not on the screen of a user
+    TS2339 Property 'slack' does not exist on type '{ email: boolean; inbox: boolean; push: boolean; }'.
+  a user cannot switch the alerts of a team
+    TS2353 Object literal may only specify known properties, and 'slack' does not exist in type '{ email?: boolean; inbox?: boolean; push?: boolean; sms?: boolean; }'.
+  nor see the switch of one
+    TS2339 Property 'paymentFailed' does not exist on type '{ changed: { inbox: boolean; push: boolean; }; receipt: { email: boolean; }; }'.
+  a user or a team: only one of them has this switch
+    TS2339 Property 'orders' does not exist on type '{ account: { invite: { email: boolean; }; }; } | { chat: { newMessag ... ail: boolean; }; }; account: { issue: { email: boolean; }; }; } | { orders: { paymentFailed: { slack: boolean; }; }; }'.
+      Property 'orders' does not exist on type '{ account: { invite: { email: boolean; }; }; }'.
+  a switch that nothing respects: preferences() is not there
+    TS2339 Property 'prefer' does not exist on type '{ settings: () => Promise<{ all: {}; each: {}; }>; inbox: (options?: ...  number; }; more: boolean; }>; seen: (which: "all" | { id: string; }) => Promise<void>; forget: () => Promise<void>; }'.
+src/contracts/planning.contracts.ts
+  a plan is for one person, because everybody has another evening
+    TS2741 Property 'id' is missing in type 'User[]' but required in type '{ id: string & $brand<"UserId">; }'.
+  nothing is written, so there is no transaction
+    TS2353 Object literal may only specify known properties, and 'tx' does not exist in type 'Omit<SendOptions<{ memory: true; }, "email" | "inbox" | "push">, "tx">'.
+  this one has no text message
+    TS2322 Type '"sms"' is not assignable to type '"email" | "inbox" | "push"'.
+  a duplicate has no channels, so look at the status first
+    TS2339 Property 'channels' does not exist on type 'Planned<"email" | "inbox" | "push", "analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets">'.
+      Property 'channels' does not exist on type '{ status: "duplicate"; }'.
+  a channel that was left out with only is null
+    TS18047 'planned.channels.push' is possibly 'null'.
+  no plugin of this app has this name
+    TS2367 This comparison appears to be unintentional because the types '"analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets" | undefined' and '"quietHour"' have no overlap.
+src/contracts/plugins.contracts.ts
+  news without consent()
+    TS2322 Type 'string' is not assignable to type 'Hint<"Add consent() to plugins to use kind: \"news\"">'.
+  news, but the type of this plugin does not say that it asks for consent
+    TS2322 Type 'string' is not assignable to type 'Hint<"Add consent() to plugins to use kind: \"news\"">'.
+  news, but nobody knows what is in the list
+    TS2322 Type 'string' is not assignable to type 'Hint<"Add consent() to plugins to use kind: \"news\"">'.
+  people switch channels off, but preferences() is not there
+    TS2339 Property 'prefer' does not exist on type '{ <const To extends { id: string & $brand<"UserId">; } | { id: strin ... options?: Omit<SendOptions<{ memory: true; }, "push">, "tx"> | undefined) => Promise<Planned<"push", "quietHours">>; }'.
+  quiet from when until when?
+    TS2345 Argument of type '{ from: "22:00"; }' is not assignable to parameter of type 'Hours | ((to: { who: string; id: unknown; locale: string; zone: string; }) => "never" | Hours | Promise<"never" | Hours>)'.
+      Property 'until' is missing in type '{ from: "22:00"; }' but required in type 'Hours'.
+  quiet from when?
+    TS2345 Argument of type '() => { until: "08:00"; }' is not assignable to parameter of type 'Hours | ((to: { who: string; id: unknown; locale: string; zone: string; }) => "never" | Hours | Promise<"never" | Hours>)'.
+      Property 'from' is missing in type '{ until: "08:00"; }' but required in type 'Hours'.
+  a page to leave, but not https
+    TS2322 Type '"http://acme.example"' is not assignable to type '`https://${string}`'.
+  a plugin that forces a message out
+    TS2322 Type '() => { status: "send"; }' is not assignable to type '(moment: Moment<unknown>) => Decision | Promise<Decision>'.
+      Type '"send"' is not assignable to type '"drop"'.
+  a plugin sees no content and no data
+    TS2339 Property 'content' does not exist on type 'Moment<unknown>'.
+  wait, but until when?
+    TS2322 Type '() => { status: "wait"; }' is not assignable to type '(moment: Moment<unknown>) => Decision | Promise<Decision>'.
+      Property 'until' is missing in type '{ status: "wait"; }' but required in type '{ status: "wait"; until: Date; }'.
+  made for users, and here a team and a guest get messages, too
+    TS2322 Type 'Plugin<"quietHours", never, NoInfer<{ who: "user"; id: string & $brand<"UserId">; locale: string; zone:  ... Id">; locale: string; zone: string; } | { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; }>'.
+      Type '"guest"' is not assignable to type '"user"'.
+  it reads the ids of users, and one of a team is something else
+    TS2322 Type 'Plugin<"watch", never, { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; }>' i ... Id">; locale: string; zone: string; } | { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; }>'.
+      Type '"guest"' is not assignable to type '"user"'.
+  it counts users, and would count a team as one
+    TS2322 Type 'Plugin<"analytics", never, { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; } ... Id">; locale: string; zone: string; } | { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; }>'.
+      Type '"guest"' is not assignable to type '"user"'.
+  of a user, a team or a guest: first ask `who`
+    TS2344 Type 'string & $brand<"UserId">' does not satisfy the constraint '`Expected: literal string: ${string & $brand ... l">}` | `Expected: literal string: ${string & $brand<"UserId">}, Actual: literal string: ${string & $brand<"TeamId">}`'.
+  do real people get it? nobody said
+    TS2345 Argument of type '{ store: Store<{ memory: true; }>; channels: { push: Channel<{ token: string; }, PushContent ... dresses: { push: never[]; email: null; sms: null; inbox: string & $brand<"UserId">; }; }[]>; }, { memory: true; }, []>'.
+      Property 'mode' is missing in type '{ store: Store<{ memory: true; }>; channels: { push: Channel<{ token: stri ... dresses: { push: never[]; email: null; sms: null; inbox: string & $brand<"UserId">; }; }[]>; }, { memory: true; }, []>'.
+  only for whom?
+    TS2322 Type 'string' is not assignable to type '{ readonly user: { id: string & $brand<"UserId">; }; } & {}'.
+      Type 'string' is not assignable to type '{ readonly user: { id: string & $brand<"UserId">; }; }'.
+src/contracts/preview.contracts.ts
+  the orders have no examples
+    TS2741 Property 'orders' is missing in type '{ account: { signInCode: [{ data: { attempt: { id: string; }; code: stri ...  $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "email">; }>[]]; }; }'.
+  nobody says who it is for
+    TS2345 Argument of type '{ examples: { chat: { newMessage: [{ data: { message: { id: string & $brand<"MessageId">; te ... d: string & $brand<"Email">; locale: string; zone: string; addresses: { email: string & $brand<"Email">; }; }[]; }>; }'.
+      Property 'people' is missing in type '{ examples: { chat: { newMessage: [{ data: { message: { id: string & $br ... d: string & $brand<"Email">; locale: string; zone: string; addresses: { email: string & $brand<"Email">; }; }[]; }>; }'.
+  a port is a number
+    TS2322 Type 'string' is not assignable to type 'number'.
+  there is only this computer, and nothing opens it to others
+    TS2353 Object literal may only specify known properties, and 'host' does not exist in type '{ port?: number; }'.
+  it may not have started, so look at the status first
+    TS2339 Property 'stop' does not exist on type '{ status: "running"; stop: () => Promise<void>; } | { status: "failed"; error: PongError; }'.
+      Property 'stop' does not exist on type '{ status: "failed"; error: PongError; }'.
+src/contracts/reach.contracts.ts
+  a channel behind a flag has to exist too
+    TS2322 Type '{ fax?: string; push: "now"; }' is not assignable to type '{ fax: Hint<"There is no channel \"fax\"">; } ...  locale: "en" | "uk"; zone: string; }, "activity">, "activity", "fax" | "push", "news" | "preferences" | "secrets">; }'.
+      Type 'string' is not assignable to type 'Hint<"There is no channel \"fax\"">'.
+  no such channel
+    TS2322 Type 'string' is not assignable to type 'Hint<"There is no channel \"psuh\"">'.
+  no such channel, next to one that exists
+    TS2322 Type 'string' is not assignable to type 'Hint<"There is no channel \"slak\"">'.
+  a team has no email
+    TS2322 Type '"now"' is not assignable to type 'Hint<"people.team returns no address for \"email\""> & (ChannelUse<Own ... ng; addresses: { slack: string; }; }, "activity">, "activity", never, "news" | "preferences" | "secrets"> | undefined)'.
+  a team has Slack, and still no email
+    TS2322 Type '"now"' is not assignable to type 'Hint<"people.team returns no address for \"email\""> & (ChannelUse<Own ... ; addresses: { slack: string; }; }, "activity">, "activity", "slack", "news" | "preferences" | "secrets"> | undefined)'.
+  nobody knows if this channel can open a link
+    TS2322 Type 'Link' is not assignable to type 'Page | Hint<"\"mobile\" can only open a page of the app, not a link()">'.
+      Type 'String & { [brand]: "link"; }' is missing the following properties from type '{ type: string; data: object; }': type, data
+  a guest has no push
+    TS2322 Type '"now"' is not assignable to type 'Hint<"people.guest returns no address for \"push\""> & (ChannelUse<Own ... il: string & $brand<"Email">; }; }, "activity">, "activity", "email", "news" | "preferences" | "secrets"> | undefined)'.
+  and a push that is listed still opens no link
+    TS2322 Type 'Link' is not assignable to type 'Page | Hint<"\"push\" can only open a page of the app, not a link()">'.
+      Type 'String & { [brand]: "link"; }' is missing the following properties from type '{ type: string; data: object; }': type, data
+src/contracts/secrets.contracts.ts
+  a secret on the lock screen
+    TS2339 Property 'code' does not exist on type '{ to: { addresses: { push: { token: string; }[]; email: (string & $bra ...  string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; count: number; all: {}[]; }'.
+  a secret in the common text
+    TS2339 Property 'code' does not exist on type '{ to: { addresses: { push: { token: string; }[]; email: (string & $bra ...  string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; count: number; all: {}[]; }'.
+  a secret in the access check
+    TS2339 Property 'code' does not exist on type '{ to: { addresses: { push: { token: string; }[]; email: (string & $bra ... & $brand<"UserId">; }; id: string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; }'.
+  a secret decides what is the same
+    TS2339 Property 'code' does not exist on type '{}'.
+  a secret on some days is a secret on all days
+    TS2339 Property 'code' does not exist on type '{ to: { addresses: { push: { token: string; }[]; email: (string & $bra ...  string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; count: number; all: {}[]; }'.
+  a secret without secrets()
+    TS2322 Type 'Secret<ZodString>' is not assignable to type 'Secret<ZodString> & Hint<"Add secrets() to plugins to use secret()">'.
+      Property '[hint]' is missing in type 'Secret<ZodString>' but required in type 'Hint<"Add secrets() to plugins to use secret()">'.
+src/contracts/sending.contracts.ts
+  which transaction? nobody said
+    TS2554 Expected 2 arguments, but got 1.
+  no such notification
+    TS2551 Property 'newMesage' does not exist on type '{ readonly newMessage: Handle<{ kind: "activity"; who: "user"; re ... ush", "analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets">>; }; }'. Did you mean 'newMessage'?
+  a team is not a person
+    TS2322 Type '{ id: string & $brand<"TeamId">; }' is not assignable to type '{ id: string & $brand<"UserId">; } | { id: string & $brand<"UserId">; }[]'.
+      Property 'UserId' is missing in type '{ TeamId: true; }' but required in type '{ UserId: true; }'.
+  a message is not a room
+    TS2322 Type '{ id: string & $brand<"MessageId">; text: string; }' is not assignable to type '{ id: string & $brand<"RoomId">; }'.
+      Property 'RoomId' is missing in type '{ MessageId: true; }' but required in type '{ RoomId: true; }'.
+  the room is missing
+    TS2345 Argument of type '{ to: { id: UserId; name: string; }; message: { id: MessageId; text: string; }; }' is not as ... ">; name: string; }; } & { message: { id: string & $brand<"MessageId">; }; room: { id: string & $brand<"RoomId">; }; }'.
+      Property 'room' is missing in type '{ to: { id: UserId; name: string; }; message: { id: MessageId; text: string; }; }' but required in type '{ message: { id: string & $brand<"MessageId">; }; room: { id: string & $brand<"RoomId">; }; }'.
+  refunded, but how much?
+    TS2322 Type '{ type: "refunded"; }' is not assignable to type '{ type: "shipped"; carrier: { name: string; }; } | { type: "delivered"; } | { type: "refunded"; amount: number; }'.
+      Property 'amount' is missing in type '{ type: "refunded"; }' but required in type '{ type: "refunded"; amount: number; }'.
+  a call has no email
+    TS2322 Type '"email"' is not assignable to type '"push"'.
+  only nothing
+    TS2322 Type '[]' is not assignable to type '["email" | "inbox" | "push", ...("email" | "inbox" | "push")[]]'.
+      Source has 0 element(s) but target requires 1.
+  a clock without a time
+    TS2322 Type '{ next: "nine"; }' is not assignable to type 'At'.
+      Type '"nine"' is not assignable to type '`${number}:${number}`'.
+  on that day, but when?
+    TS2322 Type '{ on: string; }' is not assignable to type 'At'.
+      Property 'time' is missing in type '{ on: string; }' but required in type '{ on: string; time: `${number}:${number}`; next?: never; }'.
+  the next time, or on that day?
+    TS2322 Type '{ next: "09:00"; on: string; }' is not assignable to type 'At'.
+      Type 'string' is not assignable to type 'undefined'.
+  a moment is no day: it depends on where somebody is
+    TS2322 Type '{ on: Date; time: "09:00"; }' is not assignable to type 'At'.
+      Type 'Date' is not assignable to type 'string'.
+  seen, but what?
+    TS2345 Argument of type '{ to: { id: UserId; name: string; }; }' is not assignable to parameter of type '{ to: { id:  ... ng & $brand<"UserId">; }; room: { id: string & $brand<"RoomId">; }; message?: { id: string & $brand<"MessageId">; }; }'.
+      Property 'room' is missing in type '{ to: { id: UserId; name: string; }; }' but required in type '{ to: { id: string & $brand<"UserId">; }; room: { id: string & $brand<"RoomId">; }; message?: { id: string & $brand<"MessageId">; }; }'.
+  cancel for everybody, but what?
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ to: { id: string & $brand<"UserId">; }; messag ... d">; }; } | { to?: never; room: { id: string & $brand<"RoomId">; }; message?: { id: string & $brand<"MessageId">; }; }'.
+  a private message to everybody
+    TS2339 Property 'broadcast' does not exist on type 'Handle<{ kind: "activity"; who: "user"; read: (ids: (string & $br ...  }, "analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets", "news" | "preferences" | "secrets">'.
+  to everybody: how many at most?
+    TS2345 Argument of type '{ audience: () => Promise<{ id: UserId; name: string; }[]>; }' is not assignable to paramete ... : { id: string & $brand<"UserId">; } | null) => Promise<{ id: string & $brand<"UserId">; }[]>; max: number; at?: At; }'.
+      Property 'max' is missing in type '{ audience: () => Promise<{ id: UserId; name: string; }[]>; }' but required ... : { id: string & $brand<"UserId">; } | null) => Promise<{ id: string & $brand<"UserId">; }[]>; max: number; at?: At; }'.
+  a code cannot be searched
+    TS2353 Object literal may only specify known properties, and 'code' does not exist in type '{ to: { id: string & $brand<"UserId">; }; attempt?: { id: string; }; }'.
+  sign-in codes cannot be switched off
+    TS2339 Property 'prefer' does not exist on type '{ <const To extends { id: string & $brand<"UserId">; } | { id: strin ... => Promise<Planned<"email" | "sms", "analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets">>; }'.
+  news has no push to switch off
+    TS2353 Object literal may only specify known properties, and 'push' does not exist in type '{ email?: boolean; }'.
+src/contracts/serving.contracts.ts
+  not served, so it cannot be sent
+    TS2339 Property 'account' does not exist on type '{ chat: { readonly newMessage: Handle<{ kind: "activity"; who: "use ... d) => Promise<Planned<"push", "analytics" | "consent" | "limits" | "preferences" | "quietHours" | "secrets">>; }; }; }'.
+  renamed to something that is not there
+    TS2820 Type '"chat.newMesage"' is not assignable to type '"chat.incomingCall" | "chat.newMessage"'. Did you mean '"chat.newMessage"'?
+  a notification needs a feature, and only this one is wrong
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ ad ... erId">, { title: string; text: string; link: string; }, "never", "never", "link">; }, "email" | "inbox" | "push">; }>>'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... k">; }, "email" | "inbox" | "push">; }>' but required in type 'Hint<"Put it into a feature: { chat: { newMessage } }">'.
+  made for an app with push and email, this one has a fax
+    TS2322 Type 'typeof import("packages/core/src/sample/chat.notifications")' is not assignable to type 'typeof import(" ... Hint<"This Pong has no people.user">; } & WithoutEffects<typeof import("packages/core/src/sample/chat.notifications")>'.
+      Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ ad ... his Pong has no channel \"inbox\""> | Hint<"This Pong has no channel \"push\""> | Hint<"This Pong has no people.user">'.
+  made for users, and this app only has admins
+    TS2322 Type 'typeof import("packages/core/src/sample/chat.notifications")' is not assignable to type 'typeof import(" ... Hint<"This Pong has no people.user">; } & WithoutEffects<typeof import("packages/core/src/sample/chat.notifications")>'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... ver", "never", "link">; }, "email" | "inbox" | "push">; }>' but required in type 'Hint<"This Pong has no people.user">'.
+  slack never tells us later
+    TS2339 Property 'slack' does not exist on type 'Webhooks<{ push: Channel<{ token: string; }, PushContent, "never", Re ... nbox: Channel<string & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>'.
+  whose inbox?
+    TS2322 Type '{}' is not assignable to type 'Someone<{ user: (ids: (string & $brand<"UserId">)[]) => Promise<{ address ...  id: string & $brand<"Email">; locale: string; zone: string; addresses: { email: string & $brand<"Email">; }; }[]>; }>'.
+  whose settings?
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'Someone<{ user: (ids: (string & $brand<"UserId"> ...  id: string & $brand<"Email">; locale: string; zone: string; addresses: { email: string & $brand<"Email">; }; }[]>; }>'.
+  no such channel to switch off
+    TS2353 Object literal may only specify known properties, and 'fax' does not exist in type '{ email?: boolean; inbox?: boolean; push?: boolean; sms?: boolean; }'.
+  settings of a team: alerts, but no chat
+    TS2339 Property 'chat' does not exist on type '{ orders: { paymentFailed: { slack: boolean; }; }; }'.
+  stopped by a plugin that is not there
+    TS2769 No overload matches this call.
+      Type '"quietHours"' is not assignable to type 'Pattern<"access" | "cancelled" | "expired" | "gone" | "limits" | "relevant" | "seen"> | undefined'.
+  nobody knows is an outcome too
+    TS2349 This expression is not callable.
+      Type 'NonExhaustiveError<{ status: "indeterminate"; reason: "crashed" | "timeout"; }>' has no call signatures.
+src/contracts/setup.contracts.ts
+  a phone number where the email belongs
+    TS2322 Type '(ids: UserId[]) => Promise<{ id: string & $brand<"UserId">; addresses: { email: (string & $brand<"Phone" ... : Channel<string & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>[]>)'.
+      Property 'Email' is missing in type '{ Phone: true; }' but required in type '{ Email: true; }'.
+  what is an id? nobody said, so nobody could send
+    TS2322 Type '(ids: never[]) => Promise<{ id: never; addresses: { sms: null; }; locale: string; zone: string; }[]>' is ... : Channel<string & $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>[]>)'.
+      Type '(ids: never[]) => Promise<{ id: never; addresses: { sms: null; }; locale: string; zone: string; }[]>' is not assignable to type 'Hint<"Say what an id is, for example (ids: UserId[]) => ...">'.
+  a store of what? every `tx` would do, also none
+    TS2314 Generic type 'Store' requires 1 type argument(s).
+src/contracts/timing.contracts.ts
+  only without push, but this one has no push
+    TS2322 Type '"push"' is not assignable to type '"seen" | Hint<"unless needs another channel of the same notification"> | undefined'.
+  only without email, but this one has no email
+    TS2322 Type '"email"' is not assignable to type '"push" | "seen" | undefined'.
+  unless itself
+    TS2322 Type '"push"' is not assignable to type '"seen" | Hint<"unless needs another channel of the same notification"> | undefined'.
+  five minutes later unless push: there is no such time, also in a shared piece
+    TS2322 Type '{ readonly push: "now"; readonly sms: { readonly after: "5m"; readonly unless: "push"; }; }' is not assi ...  locale: "en" | "uk"; zone: string; }, "activity">, "activity", "push" | "sms", "news" | "preferences" | "secrets">; }'.
+      Type '"push"' is not assignable to type '"seen"'.
+  a sign-in code that comes an hour later
+    TS2322 Type 'string' is not assignable to type 'Hint<"kind: \"urgent\" cannot wait">'.
+  an hour later, and also if they saw it? nobody said
+    TS2322 Type '{ after: "1h"; }' is not assignable to type 'ChannelUse<OwnContent<Channel<string & $brand<"Email">, Ema ... ame: string; locale: "en" | "uk"; zone: string; }, "activity">, "activity", never, "news" | "preferences" | "secrets">'.
+      Property 'unless' is missing in type '{ after: "1h"; }' but required in type '{ after: `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
+  unless seen, but right away
+    TS2322 Type '{ unless: "seen"; }' is not assignable to type 'ChannelUse<OwnContent<Channel<string & $brand<"Email">,  ... ame: string; locale: "en" | "uk"; zone: string; }, "activity">, "activity", never, "news" | "preferences" | "secrets">'.
+      Property 'after' is missing in type '{ unless: "seen"; }' but required in type '{ after: `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
+  two places for the time: with content, it stands in `when`
+    TS2322 Type '() => { subject: string; body: string; }' is not assignable to type 'Hint<"Write when: { after, unless } next to content">'.
+  off, and an hour later: the time stands in `when`
+    TS2322 Type 'string' is not assignable to type 'Hint<"Write when: { after, unless } next to default">'.
+  a code that is off by default
+    TS2322 Type 'string' is not assignable to type 'Hint<"Only kind: \"activity\" can be off by default">'.
+  off by default, but nobody could switch it on
+    TS2322 Type 'string' is not assignable to type 'Hint<"Add preferences() to plugins to use default: \"off\"">'.
+src/effect/contracts/effect.contracts.ts
+  made for users, and here only teams get messages
+    TS2322 Type 'Plugin<"quietHours", never, NoInfer<{ who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; }>>' is not assignable to type 'Plugin<string, Unlock, { who: "team"; id: string; locale: string; zone: string; }>'.
+      Type '"team"' is not assignable to type '"user"'.
+  a number is no address for sms
+    TS2322 Type '(ids: UserId[]) => Effect.Effect<{ id: string & $brand<"UserId">; addresses: { sms: number; }; locale: " ...  $brand<"UserId">, { title: string; text: string; link: string; }, "never", "never", "link">; }>[], unknown, unknown>)'.
+      Type 'number' is not assignable to type '(string & $brand<"Phone">) | (string & $brand<"Phone">)[] | null | undefined'.
+  a notification needs a feature
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ id ... never", "never", "link">; }, "sms">; }> & Needs<Access | Flags> & Hint<"Put it into a feature: { chat: { checked } }">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... k">; }, "sms">; }> & Needs<Access | Flags>' but required in type 'Hint<"Put it into a feature: { chat: { checked } }">'.
+  made for an app with sms, and this one has only email
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ id ... e.user returns something else here than where this notification was made"> | Hint<"This Pong has no channel \"sms\"">)'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ... never", "link">; }, "sms">; }> & Needs<Access | Flags>' but required in type 'Hint<"This Pong has no channel \"sms\"">'.
+  a message is not a room
+    TS2322 Type '{ id: string & $brand<"MessageId">; text: string; }' is not assignable to type '{ id: string & $brand<"RoomId">; }'.
+      Property 'RoomId' is missing in type '{ MessageId: true; }' but required in type '{ RoomId: true; }'.
+  the code is missing
+    TS2345 Argument of type '{ to: { id: UserId; name: string; }; attempt: { id: string; }; }' is not assignable to parameter of type '{ to: { id: string & $brand<"UserId">; name: string; }; } & { attempt: { readonly id: string; }; code: string; }'.
+      Property 'code' is missing in type '{ to: { id: UserId; name: string; }; attempt: { id: string; }; }' but required in type '{ attempt: { readonly id: string; }; code: string; }'.
+src/effect/contracts/needs.contracts.ts
+  there is no such option
+    TS2353 Object literal may only specify known properties, and 'onyl' does not exist in type 'EffectSendOptions<"inbox" | "sms", never>'.
+  it does not go there
+    TS2322 Type '"inbox"' is not assignable to type '"sms"'.
+  nobody passes a transaction
+    TS2353 Object literal may only specify known properties, and 'tx' does not exist in type 'EffectSendOptions<"inbox" | "sms", never>'.
+  there is nothing to prefer
+    TS2339 Property 'prefer' does not exist on type '{ <const To extends { id: string & $brand<"UserId">; } | { id: strin ...  At> | undefined) => Effect<Planned<"sms", "consent" | "preferences" | "secrets">, PongFailure, Directory | Tokens>; }'.
+  its encoded form is a Date, and no database keeps one
+    TS2322 Type 'Date' is not assignable to type 'Date & Hint<"This waits in a database, so its encoded form must be plain data. For a date, take Schema.DateFromString">'.
+      Property '[hint]' is missing in type 'Date' but required in type 'Hint<"This waits in a database, so its encoded form must be plain data. For a date, take Schema.DateFromString">'.
+  yes or no, and not how many
+    TS2322 Type '() => Effect.Effect<number, never, never>' is not assignable to type '"everyone" | ((message: { day: str ... ull; inbox: string & $brand<"UserId">; }; gone: () => Effect<void, never, Tokens>; }; now: Date; }) => Later<boolean>)'.
+      Type 'number' is not assignable to type 'boolean'.
+  a text message has a text
+    TS2322 Type '{ content: () => Effect.Effect<{ title: string; }, never, never>; }' is not assignable to type '(Channel ... never, "news" | "preferences" | "secrets"> | undefined) & { content: () => Effect<{ title: string; }, never, never>; }'.
+      Property 'text' is missing in type '{ title: string; }' but required in type '{ text: string; }'.
+  a list of them, and not one
+    TS2375 Type 'Effect<{ id: string; }, never, never>' is not assignable to type 'Effect<{ id: string; }[], unknown, never>' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+      Type '{ id: string; }' is missing the following properties from type '{ id: string; }[]': length, pop, push, concat, and 29 more.
+  a schema that asks a service cannot wait in a database
+    TS2322 Type 'Codec<string, string, Words, never>' is not assignable to type 'StandardSchema | EffectSchema | Entity | Secret'.
+      Type 'Words' is not assignable to type 'never'.
+  there is no a.price
+    TS2322 Type '"a.price"' is not assignable to type '"a.prices"'.
+  it is loaded with an Effect
+    TS2322 Type 'Entity<string, { id: string; }> & Needs<never>' is not assignable to type 'Entity<string, { id: string; }> & Needs<never> & Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+      Property '[hint]' is missing in type 'Entity<string, { id: string; }> & Needs<never>' but required in type 'Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+  it was described with the Pong of the Effect entry
+    TS2322 Type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $brand<"UserId">)[]) => Promise<{ id ... , "link">; }, "sms">; }> & Needs<never> & Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+      Property '[hint]' is missing in type 'Notification<{ kind: "activity"; who: "user"; read: (ids: (string & $bra ...  }> & Needs<never>' but required in type 'Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+  it answers with an Effect
+    TS2322 Type 'Plugin<"isAllowed", never, { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; } ... ne: string; }> & Needs<Metrics | Flags> & Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+      Property '[hint]' is missing in type 'Plugin<"isAllowed", never, { who: "user"; id: string & $brand<"UserId">; ... s<Metrics | Flags>' but required in type 'Hint<"This answers with an Effect. Take Pong from @priemskiyyy/pong/effect">'.
+  it can go, wait or be dropped
+    TS2322 Type '() => Effect.Effect<{ status: "stop"; }, never, never>' is not assignable to type '(moment: Moment<unknown>) => Effect<Decision, unknown, never>'.
+      Type '"stop"' is not assignable to type '"drop"'.
+  for a plain answer there is `plugin` of the core
+    TS2322 Type '() => { status: string; }' is not assignable to type '(moment: Moment<unknown>) => Effect<Decision, unknown, never>'.
+      Type '{ status: string; }' is missing the following properties from type 'Effect<Decision, unknown, never>': [TypeId], [Symbol.iterator], pipe, toJSON, [NodeInspectSymbol]
+  made for users, and here only teams get messages
+    TS2322 Type 'Plugin<"isAllowed", never, { who: "user"; id: string & $brand<"UserId">; locale: string; zone: string; } ...  Flags>' is not assignable to type 'Plugin<string, Unlock, { who: "team"; id: string; locale: string; zone: string; }>'.
+      Type '"team"' is not assignable to type '"user"'.
+src/contracts/channel.contracts.tsx
+  a reason is an error, so that a log can show where it comes from
+    TS2322 Type 'string' is not assignable to type 'Error'.
+  only "busy" has to say why
+    TS2353 Object literal may only specify known properties, and 'because' does not exist in type '{ status: "submitted"; id?: string | undefined; }'.
+  a webhook names the id, and nobody would know it
+    TS2769 No overload matches this call.
+      Property 'id' is missing in type '{ status: "submitted"; }' but required in type '{ status: "submitted"; id: string; }'.
+  each one of a batch needs its id, too
+    TS2769 No overload matches this call.
+      Property 'id' is missing in type '{ status: "submitted"; }' but required in type '{ status: "submitted"; id: string; }'.
+  there is nothing that `check` could ask for
+    TS2769 No overload matches this call.
+      Property 'id' is missing in type '{ status: "submitted"; }' but required in type '{ status: "submitted"; id: string; }'.
+  it was sent, and nobody can ever say more about it
+    TS2345 Argument of type '{ status: "submitted"; }' is not assignable to parameter of type 'Answer<"webhook">'.
+      Property 'id' is missing in type '{ status: "submitted"; }' but required in type '{ status: "submitted"; id: string; }'.
+  a promise would always look like a yes
+    TS2769 No overload matches this call.
+      Type 'Promise<boolean>' is not assignable to type 'boolean'.
+  alone, it throws
+    TS2769 No overload matches this call.
+      Type 'Error' is not assignable to type 'Answer<"never">'.
+  a React element cannot wait in a database: render it first
+    TS2769 No overload matches this call.
+      Property 'render' is missing in type '{ content: () => { body: JSX.Element; }; address: z.ZodString; send: ()  ... > | Promise<Hint<"This waits in a database, so it must be plain data. For React, add render: it returns the HTML">>; }'.
+  rendered, but still React
+    TS2769 No overload matches this call.
+      Property '[hint]' is missing in type '{ body: JSX.Element; }' but required in type 'Hint<"This waits in a database, so it must be plain data. For React, add render: it returns the HTML">'.
+  what if it did not work? only true answers
+    TS2769 No overload matches this call.
+      Type 'boolean' is not assignable to type 'Answer<"never">'.
+  only two answers
+    TS2769 No overload matches this call.
+      Type '"public"' is not assignable to type 'Secrets'.
+  it needs a text, and this channel has only a title
+    TS2769 No overload matches this call.
+      Type 'unknown' is not assignable to type '{ text: string; }'.
+  so do many at once
+    TS2769 No overload matches this call.
+      Type 'unknown' is not assignable to type '{ text: string; }'.
+  what kind of address?
+    TS2769 No overload matches this call.
+      Property 'render' is missing in type '{ content: ({ text }: Shown) => { text: string; }; send: () => Promise<A ... > | Promise<Hint<"This waits in a database, so it must be plain data. For React, add render: it returns the HTML">>; }'.
+  sends something else than its content
+    TS2339 Property 'body' does not exist on type '{ text: string; }'.
+  an email with a number where React belongs
+    TS2322 Type '() => { subject: string; body: number; }' is not assignable to type 'OwnContent<Channel<string & $brand< ...  & $brand<"UserId">; }; id: string & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }, "activity">'.
+      Type 'number' is not assignable to type 'ReactElement<unknown, string | JSXElementConstructor<any>>'.
+  not a real address of a page
+    TS2345 Argument of type '"/admin"' is not assignable to parameter of type '`https://${string}`'.
+  a page without a link for emails
+    TS2345 Argument of type '{ a: () => string; }' is not assignable to parameter of type '{ a: (data: { [x: string]: never; }) => string; b: (data: { [x: string]: never; }) => string; }'.
+      Property 'b' is missing in type '{ a: () => string; }' but required in type '{ a: (data: { [x: string]: never; }) => string; b: (data: { [x: string]: never; }) => string; }'.
+  nobody has made a date of it yet
+    TS2339 Property 'getTime' does not exist on type 'string'.
+  a page has a name and data, and its link stays on the server
+    TS2339 Property 'link' does not exist on type 'Opened'.
+  the push cannot open what is outside of the app
+    TS2322 Type 'Link' is not assignable to type 'Page | Hint<"\"push\" can only open a page of the app, not a link()">'.
+      Type 'String & { [brand]: "link"; }' is missing the following properties from type '{ type: string; data: object; }': type, data
+  a channel opens a page or a link, and nothing else
+    TS2769 No overload matches this call.
+      Type '"app"' is not assignable to type 'Opens'.
