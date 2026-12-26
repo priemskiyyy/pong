@@ -1,0 +1,12 @@
+src/contracts/twilio.contracts.ts
+  a title: an SMS has only a text
+    TS2353 Object literal may only specify known properties, and 'title' does not exist in type 'SmsContent'.
+  nobody says who sends it
+    TS2345 Argument of type '{ client: () => Twilio; }' is not assignable to parameter of type 'TwilioOptions'.
+      Property 'from' is missing in type '{ client: () => Twilio; }' but required in type 'TwilioOptions'.
+  a client that is there before anybody sends something
+    TS2322 Type 'Twilio' is not assignable to type '() => TwilioClient'.
+      Type 'Twilio' provides no match for the signature '(): TwilioClient'.
+  nobody checks who says it
+    TS2345 Argument of type '{ authToken: string; url: string; confirm: (message: { id: string; }, confirmation: Confirma ... atus: "recorded"; } | { status: "unknown-message"; }>; }' is not assignable to parameter of type 'TwilioWebhookOptions'.
+      Property 'validate' is missing in type '{ authToken: string; url: string; confirm: (message: { id: string; },  ... n) => Promise<{ status: "recorded"; } | { status: "unknown-message"; }>; }' but required in type 'TwilioWebhookOptions'.
