@@ -1,0 +1,12 @@
+src/contracts/push.contracts.ts
+  a push that says nothing
+    TS2345 Argument of type '{ title: string; }' is not assignable to parameter of type 'PushContent'.
+      Property 'body' is missing in type '{ title: string; }' but required in type 'PushWords'.
+  a code on a locked screen, where everybody can read it
+    TS2339 Property 'code' does not exist on type '{ to: { id: string; addresses: { push: { token: string; }[]; }; gone:  ... h"; address: PushAddress; }) => Promise<void>; locale: string; zone: string; }; now: Date; count: number; all: {}[]; }'.
+  a client that is there before anybody sends something
+    TS2322 Type 'Expo' is not assignable to type '() => ExpoClient'.
+      Type 'Expo' provides no match for the signature '(): ExpoClient'.
+  a token alone: tomorrow a phone needs a second field, and every address in the database is wrong
+    TS2322 Type '(ids: string[]) => Promise<{ id: string; addresses: { push: string; }; locale: string; zone: string; }[] ... ck: (messages: { id: string; }[]) => Promise<{ id: string; confirmation: Confirmation | null; }[]>; }, "link">; }>[]>)'.
+      Type 'string' is not assignable to type 'PushAddress | PushAddress[] | null | undefined'.
