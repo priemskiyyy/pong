@@ -1,0 +1,25 @@
+packages:
+  - packages/*
+  - packages/adapters/*
+  - tools/*
+
+# A release younger than a day is not installed, so a compromised publish has
+# time to be caught before it reaches this workspace.
+minimumReleaseAge: 1440
+
+allowBuilds:
+  bun: true
+  esbuild: true
+
+# VitePress 1 asks for Vite 5, whose development server lets a stranger in the
+# same network run code (GHSA-p4f5-76q4-ffq7).
+overrides:
+  vitepress>vite: 6.4.6
+
+# Chime asks for vitest 4 in its testing entry, and nothing here uses that one.
+peerDependencyRules:
+  allowedVersions:
+    "@priemskiyyy/chime>vitest": "5"
+
+# A script of /bin/sh would stand in front of every program, and on macOS nothing behind one gets the library with which tear moves the clock.
+preferSymlinkedExecutables: true
