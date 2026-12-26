@@ -1,0 +1,21 @@
+src/contracts/email.contracts.tsx
+  HTML that is ready: write it in React, so that nobody forgets to escape
+    TS2322 Type '() => { subject: string; body: string; }' is not assignable to type 'OwnContent<Channel<string, EmailCon ... ed", "webhook", "link">, {}, { id: string; locale: string; zone: string; addresses: { email: string; }; }, "activity">'.
+      Type 'string' is not assignable to type 'ReactElement<unknown, string | JSXElementConstructor<any>>'.
+  an email that says nothing
+    TS2322 Type '() => { subject: string; }' is not assignable to type 'OwnContent<Channel<string, EmailContent, "allowed", "webhook", "link">, {}, { id: string; locale: string; zone: string; addresses: { email: string; }; }, "activity">'.
+      Property 'body' is missing in type '{ subject: string; }' but required in type 'EmailContent'.
+  a client that is there before anybody sends something, so a computer without a key could not even start
+    TS2322 Type 'Resend' is not assignable to type '() => ResendClient'.
+      Type 'Resend' provides no match for the signature '(): ResendClient'.
+  not how fast
+    TS2322 Type '"fast"' is not assignable to type '`${number}/s` | `${number}/min`'.
+  nobody would check who is talking
+    TS2345 Argument of type '{ client: () => Resend; confirm: (message: { id: string; }, confirmation: Confirmation) => P ... atus: "recorded"; } | { status: "unknown-message"; }>; }' is not assignable to parameter of type 'ResendWebhookOptions'.
+      Property 'secret' is missing in type '{ client: () => Resend; confirm: (message: { id: string; }, confirmation ... n) => Promise<{ status: "recorded"; } | { status: "unknown-message"; }>; }' but required in type 'ResendWebhookOptions'.
+  all channels, and not the one that is meant
+    TS2322 Type 'Webhooks<{ email: Channel<string, EmailContent, "allowed", "webhook", "link">; }>' is not assignable to  ... age: { id: string; }, confirmation: Confirmation) => Promise<{ status: "recorded"; } | { status: "unknown-message"; }>'.
+      Type 'Webhooks<{ email: Channel<string, EmailContent, "allowed", "webhook", "link">; }>' provides no match for ... ssage: { id: string; }, confirmation: Confirmation): Promise<{ status: "recorded"; } | { status: "unknown-message"; }>'.
+  a secret that may be missing in production
+    TS2322 Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
