@@ -1,0 +1,6 @@
+src/contracts/opentelemetry.contracts.ts
+  the whole module is needed, and not one tracer
+    TS2739 Type 'Tracer' is missing the following properties from type 'OpenTelemetryApi': trace, context, ROOT_CONTEXT, SpanKind, SpanStatusCode
+  nobody guesses where the module is
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'OpenTelemetryOptions'.
+      Property 'api' is missing in type '{}' but required in type 'OpenTelemetryOptions'.
