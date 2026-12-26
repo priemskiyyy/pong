@@ -1,0 +1,39 @@
+src/contracts/plugins.contracts.ts
+  The server keeps no switches, and the message says what adds them.
+    TS2349 This expression is not callable.
+      Type 'Hint<"Add preferences() to plugins to use useSettings">' has no call signatures.
+src/contracts/screen.contracts.ts
+  Nobody knows the switches yet.
+    TS2339 Property 'settings' does not exist on type 'SettingsView<Settings<Served<{ chat: { newMessage: Notification<{  ... ring; zone: string; addresses: { slack: string; }; }[]>; }, { memory: true; }, "preferences", "preferences">, "user">>'.
+      Property 'settings' does not exist on type '{ status: "loading"; }'.
+  A mention never goes to the inbox.
+    TS2339 Property 'inbox' does not exist on type '{ push: boolean; email: boolean; }'.
+  A call is urgent, and nobody can switch it off.
+    TS2339 Property 'call' does not exist on type '{ newMessage: { push: boolean; email: boolean; inbox: boolean; }; mention: { push: boolean; email: boolean; }; }'.
+  That one is for a team, and not for a person.
+    TS2339 Property 'orders' does not exist on type '{ chat: { newMessage: { push: boolean; email: boolean; inbox: boolean; }; mention: { push: boolean; email: boolean; }; }; }'.
+  Nothing goes to this person over Slack.
+    TS2339 Property 'slack' does not exist on type '{ push: boolean; email: boolean; inbox: boolean; }'.
+  A switch has two positions.
+    TS2322 Type 'string' is not assignable to type 'boolean | undefined'.
+  There is no such notification.
+    TS2561 Object literal may only specify known properties, but 'newMesage' does not exist in type 'SettingsChange<{ new ... email: boolean; inbox: boolean; }; mention: { push: boolean; email: boolean; }; }>'. Did you mean to write 'newMessage'?
+  The dot on a message is a time, and not a yes or no.
+    TS2322 Type 'Date | null | undefined' is not assignable to type 'boolean'.
+      Type 'undefined' is not assignable to type 'boolean'.
+  Whether there is more, only its status says.
+    TS2339 Property 'load' does not exist on type 'More'.
+      Property 'load' does not exist on type '{ status: "none"; }'.
+  The settings screen has forgotten the mentions.
+    TS2741 Property 'mention' is missing in type '{ newMessage: string; }' but required in type '{ newMessage: string; mention: string; }'.
+  The settings screen has forgotten the emails.
+    TS2741 Property 'email' is missing in type '{ push: string; inbox: string; }' but required in type '{ push: string; email: string; inbox: string; }'.
+  The server does not have this one any more.
+    TS2353 Object literal may only specify known properties, and 'sticker' does not exist in type '{ newMessage: string; mention: string; }'.
+  A list without the mentions has forgotten them as well.
+    TS2741 Property 'mention' is missing in type '{ newMessage: string; }' but required in type '{ newMessage: string; mention: string; }'.
+  The app has users and teams, and no drivers.
+    TS2344 Type '"driver"' does not satisfy the constraint '"team" | "user"'.
+  Somebody has to know what a tap on a message does.
+    TS2345 Argument of type '{ url: string; }' is not assignable to parameter of type 'PongReactOptions'.
+      Property 'open' is missing in type '{ url: string; }' but required in type 'PongReactOptions'.
