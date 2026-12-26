@@ -1,0 +1,32 @@
+src/contracts/transactions.contracts.ts
+  a pool runs every statement on another connection
+    TS2322 Type 'Pool' is not assignable to type 'PgClient | "none"'.
+      Type 'number' is not assignable to type '"a pool is no transaction, pass a client of it after begin"'.
+  sql runs every statement on another connection
+    TS2322 Type 'Sql' is not assignable to type 'PostgresJsTransaction | "none"'.
+      Property 'savepoint' is missing in type 'Sql<{}>' but required in type 'PostgresJsTransaction'.
+  db is no transaction
+    TS2322 Type 'NodePgDatabase<Record<string, never>>' is not assignable to type 'DrizzleTransaction<string | SQLWrapper> | "none"'.
+      Property 'rollback' is missing in type 'NodePgDatabase<Record<string, never>>' but required in type 'DrizzleTransaction<string | SQLWrapper>'.
+  db is no transaction, whatever is below it
+    TS2322 Type 'PostgresJsDatabase<Record<string, never>>' is not assignable to type 'DrizzleTransaction<string | SQLWrapper> | "none"'.
+      Property 'rollback' is missing in type 'PostgresJsDatabase<Record<string, never>>' but required in type 'DrizzleTransaction<string | SQLWrapper>'.
+  a store of pg does not take a transaction of Drizzle
+    TS2322 Type 'PgTransaction<NodePgQueryResultHKT, Record<string, never>, ExtractTablesWithRelations<Record<string, never>>>' is not assignable to type 'PgClient | "none"'.
+      Type 'DrizzleTypeError<"Seems like the schema generic is missing - did you forget to add it to your DB type?">' provides no match for the signature '(text: string, values?: unknown[] | undefined): Promise<{ rows: unknown[]; }>'.
+  a store of postgres.js does not take a client of pg
+    TS2322 Type 'PoolClient' is not assignable to type 'PostgresJsTransaction | "none"'.
+  nobody said if it belongs to a transaction
+    TS2554 Expected 2 arguments, but got 1.
+  Drizzle writes a statement with its own sql
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'db' does not exist in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+  there is nothing to talk to Postgres with
+    TS2769 No overload matches this call.
+      Property 'sql' is missing in type '{}' but required in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+  a duration is a number and a letter
+    TS2769 No overload matches this call.
+      Type '"90 days"' is not assignable to type '`${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  a client is one connection, and workers need several
+    TS2769 No overload matches this call.
+      Object literal may only specify known properties, and 'pool' does not exist in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
