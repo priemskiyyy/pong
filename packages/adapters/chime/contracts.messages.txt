@@ -1,0 +1,14 @@
+src/contracts/chime.contracts.ts
+  the app opens pages, and knows nothing of a link
+    TS2322 Type 'Link' is not assignable to type 'Page | Hint<"\"push\" can only open a page of the app, not a link()">'.
+      Type 'String & { [brand]: "link"; }' is missing the following properties from type '{ type: string; data: object; }': type, data
+  the page needs to know which room
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ id: string; }'.
+      Property 'id' is missing in type '{}' but required in type '{ id: string; }'.
+  there is no such page
+    TS2551 Property 'rooms' does not exist on type 'App<{ room: { readonly schema: ZodObject<{ id: ZodString; }, $strip>; readonly actions: { readonly open: { readonly title: "Open"; readonly execution: "foreground"; }; }; }; }>'. Did you mean 'room'?
+  nobody could send it
+    TS2345 Argument of type '{}' is not assignable to parameter of type 'ExpoOptions'.
+      Property 'client' is missing in type '{}' but required in type 'ExpoOptions'.
+  a client of somebody else
+    TS2739 Type '{ send: () => Promise<{}>; }' is missing the following properties from type 'ExpoClient': sendPushNotificationsAsync, getPushNotificationReceiptsAsync
