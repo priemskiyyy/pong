@@ -1,0 +1,56 @@
+{
+  "name": "@priemskiyyy/pong-expo",
+  "version": "0.0.0",
+  "description": "Expo for Pong: pushes to every phone of a person, many in one request, and receipts that find the dead ones.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/adapters/expo"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "expo-server-sdk": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/pong": "workspace:*",
+    "expo-server-sdk": "8.1.0"
+  },
+  "keywords": [
+    "notifications",
+    "push",
+    "expo",
+    "react-native",
+    "ios",
+    "android",
+    "typescript",
+    "pong"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
