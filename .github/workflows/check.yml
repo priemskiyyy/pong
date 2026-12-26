@@ -1,0 +1,84 @@
+name: check
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    name: check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22.18.0", "24"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.node }}
+
+      # The same command as on every machine, so that a green check here and there mean the same.
+      - name: All checks
+        run: pnpm check
+
+  mutations:
+    name: mutations (${{ matrix.command }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        command: ["test:mutations", "test:mutations:postgres"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      # Breaks every law, or every rule of the SQL, once in a copy. Whoever should notice has to turn red.
+      - name: Break every rule
+        run: pnpm ${{ matrix.command }}
+
+  runs:
+    name: runs on Postgres
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: Kill servers while they send
+        run: pnpm run:crash
+
+      - name: Send codes past 50,000 emails
+        run: pnpm run:load
