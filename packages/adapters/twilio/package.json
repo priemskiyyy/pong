@@ -1,0 +1,53 @@
+{
+  "name": "@priemskiyyy/pong-twilio",
+  "version": "0.0.0",
+  "description": "SMS for Pong with Twilio: one message, never twice, and a webhook that tells what became of it.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/adapters/twilio"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "twilio": "^5.0.0 || ^6.0.0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/pong": "workspace:*",
+    "twilio": "6.4.1"
+  },
+  "keywords": [
+    "notifications",
+    "sms",
+    "twilio",
+    "typescript",
+    "pong"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
