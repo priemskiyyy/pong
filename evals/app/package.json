@@ -1,0 +1,17 @@
+{
+  "name": "acme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "tsc --noEmit && vitest run && pong check"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}
