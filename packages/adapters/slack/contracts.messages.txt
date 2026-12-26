@@ -1,0 +1,12 @@
+src/contracts/slack.contracts.ts
+  blocks alone: the notification on the phone says nothing
+    TS2345 Argument of type '{ blocks: { type: "divider"; }[]; }' is not assignable to parameter of type 'SlackContent'.
+      Property 'text' is missing in type '{ blocks: { type: "divider"; }[]; }' but required in type 'SlackContent'.
+  a code in a channel that the whole team can read, and search
+    TS2339 Property 'code' does not exist on type '{ to: { id: string; addresses: { slack: string; }; locale: string; zone: string; }; now: Date; count: number; all: {}[]; }'.
+  a client that is there before anybody posts something
+    TS2322 Type 'WebClient' is not assignable to type '(settings: SlackSettings) => SlackClient'.
+      Type 'WebClient' provides no match for the signature '(settings: SlackSettings): SlackClient'.
+  a channel in an object: Slack wants its id
+    TS2322 Type '(ids: string[]) => Promise<{ id: string; addresses: { slack: { channel: string; }; }; locale: string; zo ... []>) & ((...args: never[]) => Promise<Reached<{ slack: Channel<string, SlackContent, "never", "never", "link">; }>[]>)'.
+      Type '{ channel: string; }' is not assignable to type 'string | string[] | null | undefined'.
