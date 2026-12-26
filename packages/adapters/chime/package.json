@@ -1,0 +1,59 @@
+{
+  "name": "@priemskiyyy/pong-chime",
+  "version": "0.0.0",
+  "description": "Chime for Pong: pushes that open the right page of the app, written so that the app's own Chime can read them.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/adapters/chime"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/chime": ">=0.1.0 <0.2",
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "@priemskiyyy/pong-expo": ">=0.0.0 <0.1",
+    "expo-server-sdk": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/chime": "file:vendor/priemskiyyy-chime-0.1.0.tgz",
+    "@priemskiyyy/pong": "workspace:*",
+    "@priemskiyyy/pong-expo": "workspace:*",
+    "expo-server-sdk": "8.1.0"
+  },
+  "keywords": [
+    "notifications",
+    "push",
+    "chime",
+    "expo",
+    "react-native",
+    "typescript",
+    "pong"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
