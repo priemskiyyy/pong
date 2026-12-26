@@ -1,0 +1,45 @@
+# @priemskiyyy/pong
+
+> Typed notifications for a TypeScript server. A notification is described once: who may see it, on which channels it goes and when, and what it says. `notify` writes it into your database, inside your transaction. A worker reads people and data again right before each channel, sends it by push, email, SMS, Slack or inbox, and writes down what became of it.
+
+Four things that are easy to get wrong:
+
+- Pass ids, never loaded rows. Never cast an id. Most type errors of Pong are a sentence that says what to do.
+- Every call says in which transaction it is: `{ tx }`, or `{ tx: "none" }`.
+- Nothing is sent without a worker: `worker.start()`, or `worker.run()` from a cron.
+- `submitted` is not arrived, and `indeterminate` is never sent again without a person who says so.
+
+Entries: `@priemskiyyy/pong`, `@priemskiyyy/pong/development` (`development`, `createPreview`), `@priemskiyyy/pong/testing` (`createTestPong`, `testNotifications`, `checkLock`, `testStore`, `testChannel`), `@priemskiyyy/pong/effect` (`Pong`, `entity`, `secret`, `plugin`, `PongStore` for an app with Effect 4), and the command `pong` (`check`, `explain`, `preview`, each with `--json`).
+
+## Skills
+
+Read the one for your task before you write code. Their examples are compiled with this version.
+
+- [Declare a notification](skills/declare-notifications/SKILL.md): kinds, access, channels and when each goes, secrets, what counts as the same, planning and `cancel`, everyday questions, type errors
+- [Test it](skills/test-notifications/SKILL.md): people, a clock, an outbox, and a provider in trouble
+- [Look at it](skills/preview-notifications/SKILL.md): `development()`, `/outbox.json`, examples, `pong preview`, `plan()`
+- [Change one that is live](skills/change-notifications/SKILL.md): renaming, new fields, `pong.lock.json`, `pong check`
+- [Send, run and explain](skills/explain-deliveries/SKILL.md): transactions, the Postgres store, the worker, every outcome
+- [Use it with Effect 4](skills/use-with-effect/SKILL.md): services, layers, `sql.withTransaction`, the worker, failures and tests
+- [Connect a provider](skills/write-channel/SKILL.md): `channel()`, answers, webhooks, batches, dead tokens, `testChannel`
+
+`@priemskiyyy/pong-react` ships one more, `skills/build-inbox/SKILL.md`: the inbox, the settings screen, and `served.respond()`.
+
+## Docs
+
+- [README](README.md): an email on a local page in five minutes, without a key
+- [Options of a notification](dist/types/internal/NotificationOptions.d.ts): every field of `notification()`, with its default
+- [What `notify.x.y` can do](dist/types/internal/Handle.d.ts): send, `seen`, `cancel`, `explain`, `plan`, and [how to send](dist/types/SendOptions.d.ts)
+- [Options of a channel](dist/types/ChannelOptions.d.ts): every field of `channel()`, with its default
+- [Everything else](dist/index.d.ts): the list of all public types and functions. Each has a file of its own, with an example
+
+## Optional
+
+- [pong-postgres](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/postgres): the store for Postgres, with `pg`, postgres.js, Drizzle or the `SqlClient` of Effect
+- [pong-resend](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/resend): emails with Resend and React Email
+- [pong-expo](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/expo): pushes with Expo
+- [pong-chime](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/chime): the same pushes for an app with Chime
+- [pong-twilio](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/twilio): SMS with Twilio, also with a code in it
+- [pong-slack](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/slack): messages in a channel of Slack
+- [pong-opentelemetry](https://github.com/priemskiyyy/pong/tree/main/packages/adapters/opentelemetry): a delivery as a span in the trace of the request that sent it
+- [pong-react](https://github.com/priemskiyyy/pong/tree/main/packages/react): hooks for the inbox and the settings
