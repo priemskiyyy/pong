@@ -1,0 +1,60 @@
+name: docs-deploy
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "main"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  TZ: UTC
+
+# Let a running deployment finish; queue at most one more behind it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+# The check builds the site on every pull request, and this puts it online. A private copy of the repository may have no Pages, so it is skipped there.
+jobs:
+  deploy:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DOCS_SITE_URL: https://priemskiyyy.github.io/pong/
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          # The date of a page is the one of its last commit.
+          fetch-depth: 0
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Build documentation
+        run: pnpm build:docs
+
+      - name: Verify documentation
+        run: pnpm verify:docs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
