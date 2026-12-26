@@ -1,0 +1,53 @@
+{
+  "name": "@priemskiyyy/pong-slack",
+  "version": "0.0.0",
+  "description": "Slack for Pong: one message in one channel, never twice, and not faster than Slack takes them.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/adapters/slack"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "@slack/web-api": "^7.0.1 || ^8.0.0"
+  },
+  "devDependencies": {
+    "@priemskiyyy/pong": "workspace:*",
+    "@slack/web-api": "8.10.0"
+  },
+  "keywords": [
+    "notifications",
+    "slack",
+    "block-kit",
+    "typescript",
+    "pong"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
