@@ -1,0 +1,57 @@
+{
+  "name": "@priemskiyyy/pong-react",
+  "version": "0.0.0",
+  "description": "React hooks for Pong: the inbox of a person and their notification settings, typed by the server. For the web and React Native.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/pong.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/pong/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "react": ">=18.0.0 <20"
+  },
+  "devDependencies": {
+    "@priemskiyyy/pong": "workspace:*"
+  },
+  "keywords": [
+    "notifications",
+    "inbox",
+    "notification-settings",
+    "react",
+    "react-native",
+    "hooks",
+    "typescript",
+    "pong",
+    "tanstack-intent"
+  ],
+  "homepage": "https://github.com/priemskiyyy/pong"
+}
