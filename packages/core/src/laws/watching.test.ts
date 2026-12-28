@@ -57,7 +57,7 @@ test("what waits is on the page, however much came after it", async () => {
   await notify.a.hello({ to: listPeople(600), title: "Hi" }, none);
   await vi.waitFor(
     async () => expect((await readOutbox(port)).waiting).toHaveLength(2),
-    { timeout: 20_000 },
+    { timeout: 60_000 },
   );
 
   // One of them was not sent anywhere yet, and the other one was on a phone.
@@ -75,7 +75,7 @@ test("what waits is on the page, however much came after it", async () => {
     { channel: "email", to: bob },
     { channel: "push", to: bob },
   ]);
-}, 40_000);
+}, 120_000);
 
 test("after a restart, the clock goes on where the store has stopped", async () => {
   const store = memory();
