@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach what is different when Pong lives in an Effect app, so that a send is in the transaction around it, a missing service does not compile, and nobody passes a transaction or runs an Effect by hand."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.0.0"
+  library_version: "0.1.0"
 sources:
   - src/effect/utils/Pong.ts
   - src/effect/utils/PongStore.ts

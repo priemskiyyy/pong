@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to put the inbox and the switches of a person on a screen, so that nobody reads the inbox of somebody else, every notification has a switch with a title, and nothing of the server ends up in the app."
   type: framework
   library: "@priemskiyyy/pong-react"
-  library_version: "0.0.0"
+  library_version: "0.1.0"
   framework: react
 sources:
   - src/createPongReact.ts
@@ -319,4 +319,4 @@ Source: src/createPongReact.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong-react` 0.0.0.
+Targets `@priemskiyyy/pong-react` 0.1.0.

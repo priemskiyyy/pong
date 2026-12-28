@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "React hooks for Pong: the inbox of a person and their notification settings, typed by the server. For the web and React Native.",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,7 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/pong": ">=0.0.0 <0.1",
+    "@priemskiyyy/pong": ">=0.1.0 <0.2",
     "react": ">=18.0.0 <20"
   },
   "devDependencies": {

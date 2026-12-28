@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to test the way of a message from the call to the provider in milliseconds, without a network, a database or a sleeping test, so that a test fails when somebody would get a message twice, too late, or although they must not see it."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.0.0"
+  library_version: "0.1.0"
 sources:
   - src/types/TestPong.ts
   - src/types/Trouble.ts
@@ -353,4 +353,4 @@ Source: src/types/TestPong.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.0.0.
+Targets `@priemskiyyy/pong` 0.1.0.

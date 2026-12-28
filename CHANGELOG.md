@@ -1,8 +1,6 @@
 # Changelog
 
-Nothing has been published yet.
-
-## Unreleased
+## @priemskiyyy/pong 0.1.0 - 2026-12-28
 
 - The public types, checked by more than 200 mistakes that do not compile, against the real Zod 4, Valibot, ArkType, `react-email` 6, `ts-pattern` and `effect` 4.
 - `PongError`, with a `code` to branch on.
@@ -42,3 +40,35 @@ Nothing has been published yet.
 - `unwanted`, for whoever told the provider before that they want no more of it: an answer of `send`, a word of `confirm`, and a reason in `explain`. The next message does not try this channel, with or without `preferences()`. `twilio()` says it after "STOP", and a second number of the same person still gets SMS.
 - A documentation site, with a reference that is made from the types, and a page that says what was run and what was not.
 - Eight skills for coding agents: `declare-notifications`, `test-notifications`, `preview-notifications`, `change-notifications`, `explain-deliveries`, `write-channel`, `use-with-effect` and `build-inbox`, and an `llms.txt`.
+
+## @priemskiyyy/pong-expo 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-chime 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-opentelemetry 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-postgres 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-react 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-resend 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-slack 0.1.0 - 2026-12-28
+
+- First release.
+
+## @priemskiyyy/pong-twilio 0.1.0 - 2026-12-28
+
+- First release.
