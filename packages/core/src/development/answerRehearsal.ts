@@ -8,7 +8,7 @@ import type { PageAnswer } from "src/development/types/PageAnswer";
 import type { PageRequest } from "src/development/types/PageRequest";
 import type { Stage } from "src/development/types/Stage";
 import { CENTURY } from "src/engine/time/CENTURY";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import { PongError } from "src/utils/PongError";
 
 const DONE: PageAnswer = { type: "done", open: "/" };
@@ -34,7 +34,7 @@ const readJump = (fields: URLSearchParams): Jump | string => {
   }
 
   try {
-    const duration = toMilliseconds(fields.get("by"));
+    const duration = readDuration(fields.get("by"));
 
     return (now) => now + duration;
   } catch (error) {

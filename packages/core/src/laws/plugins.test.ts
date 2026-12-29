@@ -1,3 +1,4 @@
+import type { Clock } from "@priemskiyyy/noon";
 import { channel, link, memory, plugin, Pong, quietHours } from "src/index";
 import { hello } from "src/laws/hello.fixture";
 import {
@@ -11,6 +12,7 @@ import {
   toMessage,
   toUser,
 } from "src/laws/people.fixture";
+import { pretend } from "src/laws/pretend.fixture";
 import { createPost, postPeople, toPostUser } from "src/laws/small.fixture";
 import { start } from "src/laws/start.fixture";
 import { channels } from "src/sample/channels";
@@ -18,7 +20,7 @@ import { TeamId } from "src/sample/ids/TeamId";
 import { people } from "src/sample/people";
 import { createTestPong } from "src/testing/createTestPong";
 import type { Plugin } from "src/types/Plugin";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { z } from "zod";
 
 test("at night the push waits, the inbox and the code do not", async () => {
@@ -85,6 +87,43 @@ test("everybody has quiet hours of their own", async () => {
     address: bob.addresses.push[0],
     at: new Date("2026-12-23T13:30:00Z"),
   });
+});
+
+test("hours from a database that are written otherwise: nothing goes out before it expires, and you hear about it", async () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+  const own = new Pong({
+    store: memory(),
+    channels,
+    people,
+    plugins: [
+      quietHours(() => ({ from: "22:00", until: pretend<Clock>("8:00") })),
+    ],
+    mode: "live",
+  });
+
+  const pushed = own.notification({ ...hello, channels: { push: "now" } });
+
+  const { notify, advance, outbox } = createTestPong(
+    own.serve({ a: { pushed } }),
+    { now: noon, people: { user: [bob] } },
+  );
+
+  await notify.a.pushed({ to: bob, n: 1 }, none);
+  await advance("8d");
+
+  const [explained] = await notify.a.pushed.explain({ to: bob, n: 1 });
+
+  expect(outbox.push).toEqual([]);
+  expect(explained?.channels.push.at(-1)?.outcome).toEqual({
+    status: "dropped",
+    by: "expired",
+  });
+  expect(error.mock.calls.flat().join(" ")).toContain(
+    '"8:00" is not a time of the day',
+  );
+
+  error.mockRestore();
 });
 
 test("a team with the id of a person is somebody else for a plugin, and for whoever watches", async () => {

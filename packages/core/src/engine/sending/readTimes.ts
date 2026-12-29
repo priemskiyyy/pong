@@ -1,9 +1,7 @@
+import { is, noon } from "@priemskiyyy/noon";
 import { loadPeople } from "src/engine/people/loadPeople";
 import { CENTURY } from "src/engine/time/CENTURY";
-import { findNextTime } from "src/engine/time/findNextTime";
-import { findTimeOn } from "src/engine/time/findTimeOn";
 import { readClock } from "src/engine/time/readClock";
-import { readDay } from "src/engine/time/readDay";
 import type { At } from "src/types/At";
 import type { AppImplementation } from "src/types/internal/AppImplementation";
 import { PongError } from "src/utils/PongError";
@@ -21,15 +19,27 @@ const readAt = (at: At): ((now: number, zone: string) => number) => {
   }
 
   if (at.next !== undefined) {
-    const time = readClock(at.next);
+    const clock = readClock(at.next);
 
-    return (now, zone) => findNextTime({ now, time, zone });
+    return (now, zone) => {
+      const place = noon(zone, { now: () => now });
+
+      return place.next(clock).getTime();
+    };
   }
 
-  const day = readDay(at.on);
-  const time = readClock(at.time);
+  const { on: day } = at;
 
-  return (_, zone) => findTimeOn({ day, time, zone });
+  if (!is.day(day)) {
+    throw new PongError({
+      code: "INVALID_DATA",
+      message: `"${day}" is not a day. Write for example "2026-03-03"`,
+    });
+  }
+
+  const clock = readClock(at.time);
+
+  return (_, zone) => noon(zone).at(day, clock).getTime();
 };
 
 /** Says when it goes out to each of these people. A time of the day is one where they are, and UTC for somebody whom `people` does not know yet. A date can come from anywhere, so it is looked at closely: one that the database cannot keep would break the transaction of the app. */

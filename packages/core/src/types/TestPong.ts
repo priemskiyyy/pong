@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { AnyServed } from "src/types/internal/AnyServed";
 import type { ChannelsOf } from "src/types/internal/ChannelsOf";
 import type { TransactionOf } from "src/types/internal/TransactionOf";

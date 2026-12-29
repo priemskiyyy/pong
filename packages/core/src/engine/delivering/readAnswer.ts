@@ -1,5 +1,5 @@
 import { isRecord } from "src/engine/values/isRecord";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import type { ChannelImplementation } from "src/types/internal/ChannelImplementation";
 import type { Reply } from "src/types/internal/Reply";
 
@@ -10,7 +10,7 @@ const readAfter = (after: unknown, report: (error: unknown) => void) => {
   }
 
   try {
-    return toMilliseconds(after);
+    return readDuration(after);
   } catch (error) {
     report(error);
 

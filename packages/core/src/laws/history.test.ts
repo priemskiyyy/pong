@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { HeldClock } from "src/engine/time/HeldClock";
 import { limits, memory, plugin, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
@@ -8,7 +9,6 @@ import { waitBefore } from "src/races/app/waitBefore";
 import { pong } from "src/sample/pong";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
 import { startWorld } from "src/testing/startWorld";
-import type { Duration } from "src/types/Duration";
 import type { Plugin } from "src/types/Plugin";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 

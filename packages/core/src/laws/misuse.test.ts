@@ -104,7 +104,7 @@ const cases: { name: string; run: (town: Town) => unknown; message: string }[] =
           { to: bob, n: 1, room: { id: "r" } },
           { ...none, at: { on: "0001-01-01", time: "09:00" } },
         ),
-      message: "at is more than a hundred years away",
+      message: '"0001-01-01" is not a day',
     },
     {
       name: "a day without a time",

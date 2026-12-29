@@ -1,4 +1,4 @@
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import type { ChannelPlan } from "src/types/internal/ChannelPlan";
 import type { NotificationDefinition } from "src/types/internal/NotificationDefinition";
 
@@ -29,7 +29,7 @@ export const readPlan = (use: Use): ChannelPlan => {
 
   return {
     ...plan,
-    after: toMilliseconds(after),
+    after: readDuration(after),
     unless: unless === "seen" ? null : unless,
   };
 };

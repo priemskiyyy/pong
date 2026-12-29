@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { channel, memory, Pong } from "src/index";
 import type { Confirmation } from "src/index";
 import { hello } from "src/laws/hello.fixture";
@@ -5,7 +6,6 @@ import { bob, none } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
 import { postPeople } from "src/laws/small.fixture";
 import { waitFor } from "src/laws/waitFor.fixture";
-import type { Duration } from "src/types/Duration";
 import type { StoredDelivery } from "src/types/StoredDelivery";
 import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
@@ -24,7 +24,7 @@ const startAsking = ({
   check = async (ids) =>
     ids.map((id) => ({ id, confirmation: { status: "delivered" } })),
   find = (run) => run(),
-  after = "0.05s",
+  after = "50ms",
 }: {
   check?: (
     ids: string[],

@@ -1,6 +1,6 @@
 import { readBatch } from "src/engine/setup/readBatch";
 import { readConfirms } from "src/engine/setup/readConfirms";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import { toPause } from "src/engine/values/toPause";
 import type { ChannelImplementation } from "src/types/internal/ChannelImplementation";
 import type { OpenChannelOptions } from "src/types/internal/OpenChannelOptions";
@@ -26,7 +26,7 @@ export const readChannel = ({
   isSilent: silent,
   opensPage: opens === "page",
   isInbox: inbox,
-  remembers: idempotent === undefined ? null : toMilliseconds(idempotent),
+  remembers: idempotent === undefined ? null : readDuration(idempotent),
   pace: { total: toPause(rate.total), address: toPause(rate.address) },
   batch: readBatch(batch),
   confirms: readConfirms(confirms),

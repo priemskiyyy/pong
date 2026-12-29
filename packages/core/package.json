@@ -62,6 +62,9 @@
       "optional": true
     }
   },
+  "devDependencies": {
+    "@priemskiyyy/noon": "0.1.0"
+  },
   "keywords": [
     "notifications",
     "push-notifications",

@@ -1,5 +1,5 @@
 import { refuse } from "src/engine/setup/refuse";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import type { Confirms } from "src/types/Confirms";
 import type { ChannelImplementation } from "src/types/internal/ChannelImplementation";
 
@@ -10,7 +10,7 @@ export const readConfirms = (
     return confirms;
   }
 
-  const after = toMilliseconds(confirms.after);
+  const after = readDuration(confirms.after);
 
   if (after === 0) {
     return refuse(

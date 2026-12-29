@@ -1,8 +1,8 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { isNeverHeld } from "src/engine/plugins/isNeverHeld";
 import { refuse } from "src/engine/setup/refuse";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import type { Decision } from "src/types/Decision";
-import type { Duration } from "src/types/Duration";
 import type { Moment } from "src/types/Moment";
 import type { Plugin } from "src/types/Plugin";
 
@@ -25,7 +25,7 @@ export const limits = ({
     refuse("limits() with this max lets nothing through");
   }
 
-  if (toMilliseconds(within) === 0) {
+  if (readDuration(within) === 0) {
     refuse("limits() with this within lets everything through");
   }
 
@@ -43,7 +43,7 @@ export const limits = ({
         },
         after: null,
         unlocks: null,
-        counts: toMilliseconds(within),
+        counts: readDuration(within),
         tracing: null,
       },
     },

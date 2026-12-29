@@ -1,3 +1,4 @@
+export type { Clock, Duration } from "@priemskiyyy/noon";
 export { analytics } from "src/utils/analytics";
 export { channel } from "src/utils/channel";
 export { consent } from "src/utils/consent";
@@ -21,13 +22,11 @@ export type { Brand } from "src/types/Brand";
 export type { Channel } from "src/types/Channel";
 export type { ChannelOptions } from "src/types/ChannelOptions";
 export type { CheckedLock } from "src/types/CheckedLock";
-export type { Clock } from "src/types/Clock";
 export type { Confirmation } from "src/types/Confirmation";
 export type { Confirms } from "src/types/Confirms";
 export type { DeadAddress } from "src/types/DeadAddress";
 export type { Decision } from "src/types/Decision";
 export type { Development } from "src/types/Development";
-export type { Duration } from "src/types/Duration";
 export type { Entity } from "src/types/Entity";
 export type { ExamplesOf } from "src/types/ExamplesOf";
 export type { Explained } from "src/types/Explained";
