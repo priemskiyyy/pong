@@ -89,9 +89,7 @@ test("everybody has quiet hours of their own", async () => {
   });
 });
 
-test("hours from a database that are written otherwise: nothing goes out before it expires, and you hear about it", async () => {
-  const error = vi.spyOn(console, "error").mockImplementation(() => {});
-
+test("hours that 0.1.0 let people save, with one digit: they are read as with a zero before it", async () => {
   const own = new Pong({
     store: memory(),
     channels,
@@ -102,12 +100,7 @@ test("hours from a database that are written otherwise: nothing goes out before 
     mode: "live",
   });
 
-  // It is asked again every minute, so an hour is enough here: a day of that takes a minute on a database.
-  const pushed = own.notification({
-    ...hello,
-    channels: { push: "now" },
-    expires: "1h",
-  });
+  const pushed = own.notification({ ...hello, channels: { push: "now" } });
 
   const { notify, advance, outbox } = createTestPong(
     own.serve({ a: { pushed } }),
@@ -115,21 +108,61 @@ test("hours from a database that are written otherwise: nothing goes out before 
   );
 
   await notify.a.pushed({ to: bob, n: 1 }, none);
-  await advance("1h");
+  await advance("11h");
+  await notify.a.pushed({ to: bob, n: 2 }, none);
+  await advance("10h");
 
-  const [explained] = await notify.a.pushed.explain({ to: bob, n: 1 });
-
-  expect(outbox.push).toEqual([]);
-  expect(explained?.channels.push.at(-1)?.outcome).toEqual({
-    status: "dropped",
-    by: "expired",
-  });
-  expect(error.mock.calls.flat().join(" ")).toContain(
-    '"8:00" is not a time of the day',
-  );
-
-  error.mockRestore();
+  // The first one at once, and the one of 23:00 in the morning.
+  expect(outbox.push.map(({ at }) => at)).toEqual([
+    noon,
+    new Date("2026-12-24T08:00:00Z"),
+  ]);
 });
+
+test.each(["25:00", "24:00", "7:5", ":30", "abc"])(
+  "hours from a database that are no time of the day, %s: nothing goes out before it expires, and you hear about it",
+  async (until) => {
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const own = new Pong({
+      store: memory(),
+      channels,
+      people,
+      plugins: [
+        quietHours(() => ({ from: "22:00", until: pretend<Clock>(until) })),
+      ],
+      mode: "live",
+    });
+
+    // It is asked again every minute, so an hour is enough here: a day of that takes a minute on a database.
+    const pushed = own.notification({
+      ...hello,
+      channels: { push: "now" },
+      expires: "1h",
+    });
+
+    const { notify, advance, outbox } = createTestPong(
+      own.serve({ a: { pushed } }),
+      { now: noon, people: { user: [bob] } },
+    );
+
+    await notify.a.pushed({ to: bob, n: 1 }, none);
+    await advance("1h");
+
+    const [explained] = await notify.a.pushed.explain({ to: bob, n: 1 });
+
+    expect(outbox.push).toEqual([]);
+    expect(explained?.channels.push.at(-1)?.outcome).toEqual({
+      status: "dropped",
+      by: "expired",
+    });
+    expect(error.mock.calls.flat().join(" ")).toContain(
+      `"${until}" is not a time of the day`,
+    );
+
+    error.mockRestore();
+  },
+);
 
 test("a team with the id of a person is somebody else for a plugin, and for whoever watches", async () => {
   const asked: { who: string; id: unknown }[] = [];
