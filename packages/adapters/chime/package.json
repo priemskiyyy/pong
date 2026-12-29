@@ -35,7 +35,7 @@
     "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/chime": ">=0.1.0 <0.2",
+    "@priemskiyyy/chime": ">=0.1.0 <0.3",
     "@priemskiyyy/pong": ">=0.1.0 <0.2",
     "@priemskiyyy/pong-expo": ">=0.1.0 <0.2",
     "expo-server-sdk": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
