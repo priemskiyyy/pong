@@ -3,6 +3,7 @@ import { limits, memory, plugin, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
 import { bob, none, noon, planned } from "src/laws/people.fixture";
 import { createPost, postPeople, toPostUser } from "src/laws/small.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { waitBefore } from "src/races/app/waitBefore";
 import { pong } from "src/sample/pong";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
@@ -320,7 +321,7 @@ test("a worker that stays cleans up, too", async () => {
     throw started.error;
   }
 
-  await vi.waitFor(async () => {
+  await waitFor(async () => {
     expect(await count()).toBe(0);
   });
   await started.stop();

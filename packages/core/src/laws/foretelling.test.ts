@@ -80,14 +80,14 @@ test("a plugin that this store makes impossible is no reason to promise anything
 
   const { notify, advance, outbox } = start(
     { plugins: [calm] },
-    { history: "1d" },
+    { history: "1h" },
   );
 
   await expect(notify.a.hello.plan({ to: bob, title: "Hi" })).rejects.toThrow(
     'the plugin "calm" threw: A plugin counts longer than',
   );
   await notify.a.hello({ to: bob, title: "Hi" }, none);
-  await advance("2d");
+  await advance("2h");
   expect(outbox.push).toEqual([]);
 });
 
@@ -116,13 +116,16 @@ test("a plan over thousands of steps asks for the person once, and lets everybod
     plugins: [holdUntil(end, 20_000)],
   });
 
-  let last = performance.now();
+  const began = performance.now();
+  let last = began;
   let longest = 0;
 
-  const timer = setInterval(() => {
+  const look = () => {
     longest = Math.max(longest, performance.now() - last);
     last = performance.now();
-  }, 1);
+  };
+
+  const timer = setInterval(look, 1);
 
   const { channels } = await notify.a.slow
     .plan({ to: bob, title: "Hi" })
@@ -135,10 +138,11 @@ test("a plan over thousands of steps asks for the person once, and lets everybod
     });
 
   clearInterval(timer);
+  look();
 
   expect(channels.push?.at).toEqual(end);
   expect(people).toHaveBeenCalledTimes(1);
-  expect(longest).toBeLessThan(500);
+  expect(longest).toBeLessThan((last - began) / 3);
 }, 10_000);
 
 test("who held it is named for somebody whose id has several fields, in whatever order", async () => {

@@ -1,6 +1,7 @@
 import { channel, link, Pong } from "@priemskiyyy/pong";
 import { postgres } from "src/postgres";
 import { createDatabase } from "src/testing/database.fixture";
+import { waitForLock } from "src/testing/waitForLock.fixture";
 import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
 import { z } from "zod";
 
@@ -80,9 +81,7 @@ test.each([
           () => "done",
           (error: unknown) => `${error}`,
         ),
-        new Promise<string>((resolve) => {
-          setTimeout(() => resolve("waits"), 1_500);
-        }),
+        waitForLock(pool).then(() => "waits"),
       ]);
     });
 

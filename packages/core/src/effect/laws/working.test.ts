@@ -18,6 +18,7 @@ import { Pong } from "src/effect/utils/Pong";
 import { PongStore } from "src/effect/utils/PongStore";
 import { pretend } from "src/laws/pretend.fixture";
 import { createSignal } from "src/laws/signal.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { createTestPong } from "src/testing/createTestPong";
 import type { Decision } from "src/types/Decision";
 import { memory } from "src/utils/memory";
@@ -91,7 +92,7 @@ describe("the worker as a layer", () => {
       yield* Layer.buildWithScope(Notify.worker, scope);
       yield* notify.days.reminder({ to: bob, day: "Monday" });
       yield* Effect.promise(() =>
-        vi.waitFor(() => expect(received).toHaveLength(1)),
+        waitFor(() => expect(received).toHaveLength(1)),
       );
       yield* Scope.close(scope, Exit.void);
       yield* notify.days.reminder({ to: bob, day: "Tuesday" });
@@ -431,7 +432,7 @@ describe("a plugin of this entry", () => {
 
       yield* days.reminder({ to: bob, day: "Monday" });
       yield* Effect.promise(() =>
-        vi.waitFor(() => expect(counted).toEqual(["queued user bob"])),
+        waitFor(() => expect(counted).toEqual(["queued user bob"])),
       );
       yield* Notify.runWorker;
 
@@ -512,7 +513,7 @@ describe("a plugin of this entry", () => {
           .pipe(Effect.provideService(IsInside, true));
         yield* days.reminder({ to: bob, day: "Tuesday" });
         yield* Effect.promise(() =>
-          vi.waitFor(() => expect(seen).toEqual([false, false])),
+          waitFor(() => expect(seen).toEqual([false, false])),
         );
       });
     },
@@ -533,7 +534,7 @@ describe("a plugin of this entry", () => {
 
       yield* days.reminder({ to: bob, day: "Monday" });
       yield* Effect.promise(() =>
-        vi.waitFor(() => expect(counted).toEqual(["queued user bob"])),
+        waitFor(() => expect(counted).toEqual(["queued user bob"])),
       );
     }).pipe(Effect.provide(layer));
   });
@@ -583,7 +584,7 @@ describe("a plugin of this entry", () => {
       yield* Fiber.interrupt(sending);
       mayGoOn.give();
       yield* Effect.promise(() =>
-        vi.waitFor(() => expect(counted).toEqual(["queued user bob"])),
+        waitFor(() => expect(counted).toEqual(["queued user bob"])),
       );
     }).pipe(Effect.provide(Layer.provideMerge(layer, services)));
   });
@@ -612,7 +613,7 @@ describe("a plugin of this entry", () => {
       const working = yield* Effect.forkChild(Notify.runWorker);
 
       yield* Effect.promise(() =>
-        vi.waitFor(() => expect(received).toHaveLength(1)),
+        waitFor(() => expect(received).toHaveLength(1)),
       );
       yield* TestClock.adjust("31 seconds");
       yield* Fiber.join(working);

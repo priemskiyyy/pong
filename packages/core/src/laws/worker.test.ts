@@ -2,17 +2,19 @@ import { channel, consent, link, memory, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
 import { ann, bob, none, noon } from "src/laws/people.fixture";
 import { createPost, postPeople, toPostUser } from "src/laws/small.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { UserId } from "src/sample/ids/UserId";
 import { createTestPong } from "src/testing/createTestPong";
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
 
-const sleep = (duration: number) =>
-  new Promise<void>((resolve) => {
-    setTimeout(resolve, duration);
-  });
+afterEach(() => {
+  vi.useRealTimers();
+});
 
 test("Vercel: no process that stays, only a call from time to time", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+
   const { post, received } = createPost();
 
   const small = new Pong({
@@ -33,7 +35,7 @@ test("Vercel: no process that stays, only a call from time to time", async () =>
   expect(await worker.run()).toEqual({ next: soon });
   expect(received.map(({ address }) => address)).toEqual(["bob"]);
 
-  await sleep(320);
+  vi.setSystemTime(soon);
 
   expect(await worker.run()).toEqual({ next: null });
   expect(received.map(({ address }) => address)).toEqual(["bob", "ann"]);
@@ -61,7 +63,7 @@ test("staging: real channels, but only for Ann", async () => {
     throw running.error;
   }
 
-  await vi.waitFor(() => {
+  await waitFor(() => {
     expect(received).toHaveLength(1);
   });
   await running.stop();

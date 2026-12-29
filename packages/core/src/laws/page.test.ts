@@ -1,7 +1,7 @@
 import { openBrowser } from "src/laws/browser.fixture";
 import { none } from "src/laws/people.fixture";
 import { rehearse } from "src/laws/rehearsing.fixture";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test } from "vitest";
 
 const bob = { id: "bob" };
 const closing: (() => Promise<void>)[] = [];
@@ -62,7 +62,7 @@ test("a jump of the clock keeps the focus on its button, also when there is noth
 });
 
 test("a choice and an open part survive the next change", async () => {
-  const { notify, document, press, read, waitFor } = await open();
+  const { notify, document, press, waitFor } = await open();
 
   const choose = (how: string) => {
     const select = document.querySelector<HTMLSelectElement>("#how");
@@ -90,7 +90,7 @@ test("a choice and an open part survive the next change", async () => {
   choose("busy");
   await notify.a.welcome({ to: bob, title: "Unlucky" }, none);
   await waitFor("#past", "Nobody knows if it arrived");
-  await vi.waitFor(() => expect(read("#failing p")).toBe(""));
+  await waitFor("#failing p", /^$/);
 
   expect(getChoice()).toBe("busy");
   expect(document.querySelector("#data")?.hasAttribute("open")).toBe(true);

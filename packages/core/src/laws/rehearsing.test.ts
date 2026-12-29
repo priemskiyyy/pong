@@ -3,6 +3,7 @@ import { memory } from "src/index";
 import { ask, press, readOutbox } from "src/laws/page.fixture";
 import { none } from "src/laws/people.fixture";
 import { rehearse } from "src/laws/rehearsing.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { afterEach, expect, test, vi } from "vitest";
 
 const HOUR = 3_600_000;
@@ -23,16 +24,13 @@ const start = async (options?: Parameters<typeof rehearse>[0]) => {
 
 /** Once this many were sent. */
 const waitForSent = (port: number, count: number) =>
-  vi.waitFor(
-    async () => {
-      const outbox = await readOutbox(port);
+  waitFor(async () => {
+    const outbox = await readOutbox(port);
 
-      expect(outbox.sent).toHaveLength(count);
+    expect(outbox.sent).toHaveLength(count);
 
-      return outbox;
-    },
-    { timeout: 5_000 },
-  );
+    return outbox;
+  });
 
 afterEach(async () => {
   await Promise.all(running.splice(0).map((stop) => stop()));
@@ -247,7 +245,7 @@ test("the next one of a channel fails as somebody asked for, and only that one",
   await press(port, "/fail", "channel=email&how=refused");
   await notify.a.welcome({ to: bob, title: "One" }, none);
 
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).stopped).toMatchObject([
       {
         channel: "email",
@@ -271,7 +269,7 @@ test("why something was stopped is there, and so is an error of your own code", 
   await notify.a.hidden({ to: bob, title: "Hello" }, none);
   await notify.a.broken({ to: bob, title: "Hello" }, none);
 
-  await vi.waitFor(async () => {
+  await waitFor(async () => {
     const { stopped, errors, waiting } = await readOutbox(port);
 
     expect(stopped).toMatchObject([
@@ -332,7 +330,7 @@ test("what a plugin held back says who did it, before and after", async () => {
 
   await notify.a.lunch({ to: bob, title: "Later" }, none);
 
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).waiting).toMatchObject([
       { channel: "push", held: { by: "lunch" } },
     ]),
