@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### @priemskiyyy/pong-chime
+
+- Also takes `@priemskiyyy/chime` 0.2. The envelope is the same in both, so an app may have either of them, whatever the server has.
+
 ## @priemskiyyy/pong 0.1.0 - 2026-12-28
 
 - The public types, checked by more than 200 mistakes that do not compile, against the real Zod 4, Valibot, ArkType, `react-email` 6, `ts-pattern` and `effect` 4.
