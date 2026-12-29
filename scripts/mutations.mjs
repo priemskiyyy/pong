@@ -423,6 +423,14 @@ export const mutations = [
     noticed: ["laws/plugins"],
   },
   {
+    law: 17,
+    bug: "an hour with one digit in a database is no time",
+    file: `${engine}/time/readClock.ts`,
+    before: '.replace(/^\\d:/u, "0$&")',
+    after: "",
+    noticed: ["laws/plugins", "laws/sending"],
+  },
+  {
     law: 18,
     bug: "the last plugin that waits decides",
     file: `${engine}/delivering/askPlugins.ts`,

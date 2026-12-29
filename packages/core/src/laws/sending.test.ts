@@ -319,6 +319,30 @@ test("at nine in the morning, where each of them is", async () => {
   ]);
 });
 
+test("a time that 0.1.0 let people save, with one digit: it is read as with a zero before it", async () => {
+  const daily = pong.notification({ ...hello, channels: { push: "now" } });
+
+  const { notify, advance, outbox } = createTestPong(
+    pong.serve({ a: { daily } }),
+    { now: noon, people: { user: [bob] } },
+  );
+
+  await notify.a.daily(
+    { to: bob, n: 1 },
+    { tx: "none", at: pretend({ next: "9:00" }) },
+  );
+  await notify.a.daily(
+    { to: bob, n: 2 },
+    { tx: "none", at: pretend({ on: "2026-12-25", time: "9:00" }) },
+  );
+  await advance("2d");
+
+  expect(outbox.push.map(({ at }) => at)).toEqual([
+    new Date("2026-12-24T09:00:00Z"),
+    new Date("2026-12-25T09:00:00Z"),
+  ]);
+});
+
 test("nine in the morning is still nine on the day the clocks change", async () => {
   const daily = pong.notification({ ...hello, channels: { push: "now" } });
   const berlin = toUser("berlin", { zone: "Europe/Berlin" });
