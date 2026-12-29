@@ -19,7 +19,16 @@ const activity: "activity" = "activity";
 const user: "user" = "user";
 
 /** An app in development, with its worker and its page, and a provider that must never hear of anything. */
-export const rehearse = async ({ html = "<p>Hi</p>" } = {}) => {
+export const rehearse = async ({
+  html = "<p>Hi</p>",
+  store = memory(),
+  load = async () => {},
+}: {
+  html?: string;
+  store?: ReturnType<typeof memory>;
+  /** What happens before anybody knows who somebody is. */
+  load?: () => Promise<void>;
+} = {}) => {
   const provider = vi.fn();
   const port = await findPort();
   const lunch = Date.now() + 2 * 3_600_000;
@@ -49,16 +58,19 @@ export const rehearse = async ({ html = "<p>Hi</p>" } = {}) => {
   });
 
   const pong = new Pong({
-    store: memory(),
+    store,
     channels: { email, push },
     people: {
-      user: async (ids: string[]) =>
-        ids.map((id) => ({
+      user: async (ids: string[]) => {
+        await load();
+
+        return ids.map((id) => ({
           id,
           locale: "en",
           zone: "UTC",
           addresses: { email: `${id}@example.com`, push: id },
-        })),
+        }));
+      },
     },
     plugins: [
       secrets(vault),
