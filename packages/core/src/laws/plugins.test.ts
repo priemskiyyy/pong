@@ -102,7 +102,12 @@ test("hours from a database that are written otherwise: nothing goes out before 
     mode: "live",
   });
 
-  const pushed = own.notification({ ...hello, channels: { push: "now" } });
+  // It is asked again every minute, so an hour is enough here: a day of that takes a minute on a database.
+  const pushed = own.notification({
+    ...hello,
+    channels: { push: "now" },
+    expires: "1h",
+  });
 
   const { notify, advance, outbox } = createTestPong(
     own.serve({ a: { pushed } }),
@@ -110,7 +115,7 @@ test("hours from a database that are written otherwise: nothing goes out before 
   );
 
   await notify.a.pushed({ to: bob, n: 1 }, none);
-  await advance("8d");
+  await advance("1h");
 
   const [explained] = await notify.a.pushed.explain({ to: bob, n: 1 });
 
