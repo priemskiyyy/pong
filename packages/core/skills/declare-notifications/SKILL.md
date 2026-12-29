@@ -147,6 +147,43 @@ A person needs an `id`, a `locale`, a `zone` and `addresses`. Everything else th
 
 `expires: "30s"` says something else for one notification. The time counts from when each channel is due: the call, `at`, or the end of `after`.
 
+### Ask `@priemskiyyy/grant` who may see it
+
+`access` takes a decision of [Grant](https://github.com/priemskiyyy/grant) as it is:
+
+```ts
+import { grant } from "src/grant";
+import { app, notification, room } from "src/pong";
+
+export const roomRenamed = notification({
+  kind: "activity",
+  to: "user",
+  data: { room },
+  access: async ({ to, room }) => {
+    const outcome = await grant.for(to.id);
+
+    // Nobody can say it now, and what throws here is tried again.
+    if (outcome.status === "unavailable") {
+      throw outcome.error;
+    }
+
+    return outcome.rights.room.read(room);
+  },
+  channels: { inbox: "now" },
+  content: ({ room }) => ({
+    title: `${room.name} has a new name`,
+    text: "",
+    opens: app.room(room),
+  }),
+});
+```
+
+| The answer    | What becomes of the message                                                                                                                                                                            |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `true`, `yes` | it goes                                                                                                                                                                                                |
+| `false`, `no` | it is `dropped` by `access`. `explain` has the answer of Grant in `decision`, such as `{ status: "no", because: "never", rule: "closed" }`                                                             |
+| `unknown`     | that is not a no: Pong asks again a minute later, as after an error. After the fourth time it is `failed`, `threw`, and each `threw` event says what was missing, such as a field that `load` left out |
+
 ### Say when each channel goes
 
 | Write                                         | Meaning                                                                                 |
@@ -243,7 +280,7 @@ export const skip = ({ to, day }: Given) =>
 - `at: { on: "2026-03-03", time: "09:00" }` is nine o'clock on that day, where the person is. Pong reads their `zone` from `people`, so do no arithmetic with it. For whom that moment is over, it goes out now, and `expires` counts from now.
 - `at: { next: "09:00" }` is the next time that it is nine where the person is, so it can be today. In the evening here, that is still this morning's date in Honolulu. If you mean a certain day, say `on`.
 - `at: new Date(...)` is the same moment for everybody.
-- `relevant` is asked right before each channel: is it still true? `access` asks: may they see it? It can answer with a decision of `@priemskiyyy/grant`, and `unknown` there is not a no: Pong asks again a minute later. Both read the data of that moment, and `now` is its time: `relevant: ({ party, now }) => party.starts > now`. Never ask `Date.now()` there or in `content`. In a test, in a plan and in the preview, only `now` is right.
+- `relevant` is asked right before each channel: is it still true? `access` asks: may they see it? Both read the data of that moment, and `now` is its time: `relevant: ({ party, now }) => party.starts > now`. Never ask `Date.now()` there or in `content`. In a test, in a plan and in the preview, only `now` is right.
 - The same call with an `at` moves what still waits, and the answer is `moved`, also with the same time. Once nothing waits any more, it is a `duplicate`. Nobody gets it twice because of that.
 - `cancel` without `to` is for everybody. Afterwards the same data can be sent again, so a job that runs once more plans it once more. A `broadcast` that is still at work has not written everybody down, so to stop all of it, say no in `relevant` as well.
 - `to` can be a list, and the answer is one, too. An empty list sends nothing, and somebody who is in it twice gets one message.
