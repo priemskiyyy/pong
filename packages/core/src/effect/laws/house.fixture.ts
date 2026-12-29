@@ -7,6 +7,7 @@ import { Words } from "src/effect/laws/Words.fixture";
 import { channel, consent, link, preferences } from "src/index";
 import type { Answer } from "src/types/Answer";
 import type { Development } from "src/types/Development";
+import type { Permission } from "src/types/internal/Permission";
 import type { Outgoing } from "src/types/Outgoing";
 import type { Plugin } from "src/types/Plugin";
 import { z } from "zod";
@@ -23,7 +24,7 @@ const inbox = channel({
 type Answers = {
   people: { id: string; name: string }[];
   rooms: { id: string; name: string }[];
-  mayRead: boolean;
+  mayRead: Permission;
   isOpen: boolean;
   /** What the provider of `post` answers. */
   post: Answer<"webhook">;

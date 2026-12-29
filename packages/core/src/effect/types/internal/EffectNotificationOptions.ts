@@ -3,6 +3,7 @@ import type { Later } from "src/effect/types/internal/Later";
 import type { ChannelUse } from "src/types/internal/ChannelUse";
 import type { ListedChannels } from "src/types/internal/ListedChannels";
 import type { NotificationOptions } from "src/types/internal/NotificationOptions";
+import type { Permission } from "src/types/internal/Permission";
 import type { PersonOf } from "src/types/internal/PersonOf";
 import type { Question } from "src/types/internal/Question";
 import type { Kind } from "src/types/Kind";
@@ -16,14 +17,14 @@ export type EffectNotificationOptions<
   Who extends keyof Recipients,
   Data,
   Names extends PropertyKey,
-  Access extends Later<boolean>,
+  Access extends Later<Permission>,
   Relevant extends Later<boolean>,
   Uses,
 > = Omit<
   NotificationOptions<Channels, Recipients, Unlocked, Kinds, Who, Data, Names>,
   "access" | "relevant" | "channels"
 > & {
-  /** Who may see it. Asked again right before every channel. */
+  /** Who may see it. Asked again right before every channel. A decision of `@priemskiyyy/grant` is an answer, too: with `unknown`, Pong asks again a minute later. */
   access:
     | "everyone"
     | ((message: Question<Data, PersonOf<Recipients[Who]>>) => Access);

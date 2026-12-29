@@ -1,3 +1,4 @@
+import { describeDenial } from "src/engine/describeDenial";
 import { assertUnreachable } from "src/engine/values/assertUnreachable";
 import type { Outcome } from "src/types/Outcome";
 
@@ -48,8 +49,13 @@ const UNKNOWN = {
 export const describeOutcome = (outcome: Outcome<string>) => {
   if (outcome.status === "dropped") {
     const { by } = outcome;
+    const words = DROPPED.get(by) ?? PLUGINS.get(by) ?? `${by} stopped it`;
 
-    return `Not sent: ${DROPPED.get(by) ?? PLUGINS.get(by) ?? `${by} stopped it`}`;
+    if ("decision" in outcome) {
+      return `Not sent: ${words}, because ${describeDenial(outcome.decision)}`;
+    }
+
+    return `Not sent: ${words}`;
   }
 
   if (outcome.status === "skipped") {

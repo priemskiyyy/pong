@@ -7,6 +7,7 @@ import type { NeedsOf } from "src/effect/types/internal/NeedsOf";
 import type { PeopleNeeds } from "src/effect/types/internal/PeopleNeeds";
 import type { PromisedPeople } from "src/effect/types/internal/PromisedPeople";
 import type { ServicesOf } from "src/effect/types/internal/ServicesOf";
+import type { Permission } from "src/types/internal/Permission";
 import type { Kind } from "src/types/Kind";
 import type { Notification } from "src/types/Notification";
 
@@ -16,7 +17,7 @@ export type DefineEffectNotification<Channels, Recipients, Unlocked> = <
   Data extends EffectFields,
   Names extends PropertyKey,
   Uses,
-  Access extends Later<boolean> = never,
+  Access extends Later<Permission> = never,
   Relevant extends Later<boolean> = never,
 >(
   notification: EffectNotificationOptions<
