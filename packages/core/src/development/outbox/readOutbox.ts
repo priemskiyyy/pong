@@ -26,11 +26,14 @@ export const readOutbox = async ({
   const rows = await readRows(engine, mentioned);
   const now = environment.now();
 
+  // These left after the store was read, and in what it said they still wait.
+  const later = notebook.letters.filter((letter) => !letters.includes(letter));
+
   return {
     now: new Date(now),
     ahead: now - Date.now(),
     sent: sortNewest(listSent(app, rows, notebook)),
-    waiting: listWaiting(app, rows)
+    waiting: listWaiting(app, rows, later)
       .map((row) => ({ ...row, held: holds.find(row.id, row.until) }))
       .sort((one, other) => one.until.getTime() - other.until.getTime()),
     stopped: sortNewest(listStopped(app, rows, holds)),

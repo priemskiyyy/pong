@@ -446,6 +446,13 @@ export const mutations = [
     noticed: [watching],
   },
   {
+    bug: "development: what leaves while the page is read still waits on it",
+    file: `${place}/outbox/listWaiting.ts`,
+    before: "later.some((letter) => isLetterOf(letter, delivery))",
+    after: "false",
+    noticed: ["laws/rehearsing"],
+  },
+  {
     bug: "development: the app cannot stop before everything is sent",
     file: `${place}/RehearsalLoop.ts`,
     before: "    this.#worker?.stop();\n",

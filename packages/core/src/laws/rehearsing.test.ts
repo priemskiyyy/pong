@@ -1,4 +1,5 @@
 import { networkInterfaces } from "node:os";
+import { memory } from "src/index";
 import { ask, press, readOutbox } from "src/laws/page.fixture";
 import { none } from "src/laws/people.fixture";
 import { rehearse } from "src/laws/rehearsing.fixture";
@@ -8,7 +9,7 @@ const HOUR = 3_600_000;
 const bob = { id: "bob" };
 const running: (() => Promise<void>)[] = [];
 
-const start = async (options?: { html: string }) => {
+const start = async (options?: Parameters<typeof rehearse>[0]) => {
   const app = await rehearse(options);
 
   if (app.started.status === "failed") {
@@ -116,6 +117,64 @@ test("another site can neither press a button of the page nor read it", async ()
     status: 303,
   });
   expect((await readOutbox(port)).sent).toHaveLength(2);
+});
+
+test("one leaves while the page reads what waits: it was sent, and does not wait as well", async () => {
+  const inside = memory()["~pong"];
+
+  let leave = () => {};
+
+  let afterLook = async () => {};
+
+  const gate = new Promise<void>((resolve) => {
+    leave = resolve;
+  });
+
+  const store: ReturnType<typeof memory> = {
+    "~pong": {
+      ...inside,
+      transaction: async (run) => {
+        let isPage = false;
+
+        const result = await inside.transaction((transaction) =>
+          run({
+            ...transaction,
+            messages: {
+              ...transaction.messages,
+              unfinished: (which) => {
+                isPage = true;
+
+                return transaction.messages.unfinished(which);
+              },
+            },
+          }),
+        );
+
+        if (isPage) {
+          await afterLook();
+        }
+
+        return result;
+      },
+    },
+  };
+
+  const { notify, port } = await start({ store, load: () => gate });
+
+  // The first look has read the store, and only then the push leaves.
+  afterLook = async () => {
+    afterLook = async () => {};
+
+    leave();
+    await waitForSent(port, 1);
+  };
+
+  await notify.a.reminder({ to: bob, title: "Hello" }, none);
+
+  const { sent, waiting } = await readOutbox(port);
+
+  expect(sent.map(({ channel }) => channel)).toEqual(["push"]);
+  expect(waiting.map(({ channel }) => channel)).toEqual(["email"]);
 });
 
 test("skipping three days sends everything on the way at its own time", async () => {
