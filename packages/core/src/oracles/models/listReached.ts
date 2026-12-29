@@ -1,6 +1,7 @@
 import { isBounce } from "src/oracles/models/isBounce";
 import { isComplaint } from "src/oracles/models/isComplaint";
 import { findRequests } from "src/oracles/models/findRequests";
+import { findStop } from "src/oracles/models/findStop";
 import { findSameKey } from "src/oracles/models/findSameKey";
 import { getRoom } from "src/oracles/models/getRoom";
 import { isDoubt } from "src/oracles/models/isDoubt";
@@ -199,6 +200,12 @@ const listStates = (past: PastWorld, life: Life, channel: ChannelName) => {
             one.number > first.number &&
             RULES[one.notification].kind !== "urgent",
         ),
+    },
+    {
+      name: "seen while nobody knew whether it arrived",
+      isSo: requests.some(
+        (request) => findStop(requests, request, life) === "seen",
+      ),
     },
   ];
 

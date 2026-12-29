@@ -3,6 +3,7 @@ import { isComplaint } from "src/oracles/models/isComplaint";
 import { assertUnreachable } from "src/engine/values/assertUnreachable";
 import { findMorning } from "src/oracles/models/findMorning";
 import { findRequests } from "src/oracles/models/findRequests";
+import { findStop } from "src/oracles/models/findStop";
 import { findTickets } from "src/oracles/models/findTickets";
 import { isDoubt } from "src/oracles/models/isDoubt";
 import { RULES } from "src/oracles/models/RULES";
@@ -60,7 +61,12 @@ export const listAnswers = (
     last.answer === "address-gone" ||
     last.answer === "unwanted"
   ) {
-    return { may: [`failed: ${last.answer}`], isEnd: true };
+    const stop = findStop(requests, last, life);
+
+    return {
+      may: [stop === null ? `failed: ${last.answer}` : `dropped: ${stop}`],
+      isEnd: true,
+    };
   }
 
   if (

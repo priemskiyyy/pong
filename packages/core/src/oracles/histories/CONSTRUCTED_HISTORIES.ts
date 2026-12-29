@@ -298,6 +298,19 @@ const SCENES: Scene[] = [
     enters: ["useless before the provider took it"],
     steps: [BUSY, BUSY, BUSY, BUSY, BUSY, CODE, pass(30)],
   },
+  {
+    name: "one of a group is seen before the provider refuses what it did not answer",
+    enters: ["seen while nobody knew whether it arrived"],
+    steps: [
+      { type: "trouble", channel: "email", trouble: "timeout" },
+      chat("a1"),
+      chat("a2"),
+      pass(60),
+      { type: "trouble", channel: "email", trouble: "refused" },
+      { type: "seen", pick: 0 },
+      pass(5),
+    ],
+  },
 ];
 
 /** A scene that is always the same, and after it, whatever was generated. */
