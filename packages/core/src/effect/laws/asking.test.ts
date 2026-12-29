@@ -52,4 +52,28 @@ describe("whoever is asked can answer with an Effect", () => {
       });
     }).pipe(Effect.provide(layer));
   });
+
+  it.effect("access can answer with a decision, and explain has it", () => {
+    const { Notify, layer, received, answers } = createHouse();
+
+    return Effect.gen(function* () {
+      const notify = yield* Notify;
+
+      yield* notify.rooms.invited({ to: bob, room });
+      answers.mayRead = { status: "no", because: "never", rule: "closed" };
+      yield* Notify.runWorker;
+
+      const [explained] = yield* notify.rooms.invited.explain({
+        to: bob,
+        room,
+      });
+
+      expect(received).toEqual([]);
+      expect(explained?.channels.post.at(-1)?.outcome).toEqual({
+        status: "dropped",
+        by: "access",
+        decision: { status: "no", because: "never", rule: "closed" },
+      });
+    }).pipe(Effect.provide(layer));
+  });
 });

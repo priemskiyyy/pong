@@ -1,3 +1,13 @@
+src/contracts/access.contracts.ts
+  a word that nobody knows
+    TS2322 Type '() => { status: "maybe"; }' is not assignable to type '"everyone" | ((message: { message: Message; room: ... rand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; }) => Permission | Promise<Permission>)'.
+      Type '{ status: "maybe"; }' is missing the following properties from type '{ status: "unknown"; because: "fields"; fields: string[]; }': because, fields
+  a no says why
+    TS2322 Type '() => { status: "no"; }' is not assignable to type '"everyone" | ((message: { message: Message; room: Ro ... rand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; }) => Permission | Promise<Permission>)'.
+      Type '{ status: "no"; }' is missing the following properties from type '{ status: "no"; because: "field"; fields: string[]; }': because, fields
+  what is still true is yes or no, and nobody's right
+    TS2322 Type '() => Decision' is not assignable to type '(message: { message: Message; room: Room; to: { addresses: {  ... ng & $brand<"UserId">; name: string; locale: "en" | "uk"; zone: string; }; now: Date; }) => boolean | Promise<boolean>'.
+      Type '{ status: "yes"; }' is not assignable to type 'boolean | Promise<boolean>'.
 src/contracts/data.contracts.ts
   a date is a string in a database: z.iso.datetime()
     TS2375 Type 'ZodDate' is not assignable to type 'ZodDate & Hint<"This waits in a database, so what goes in must be pl ... form it">' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
@@ -403,8 +413,8 @@ src/effect/contracts/needs.contracts.ts
     TS2322 Type 'Date' is not assignable to type 'Date & Hint<"This waits in a database, so its encoded form must be plain data. For a date, take Schema.DateFromString">'.
       Property '[hint]' is missing in type 'Date' but required in type 'Hint<"This waits in a database, so its encoded form must be plain data. For a date, take Schema.DateFromString">'.
   yes or no, and not how many
-    TS2322 Type '() => Effect.Effect<number, never, never>' is not assignable to type '"everyone" | ((message: { day: str ... ull; inbox: string & $brand<"UserId">; }; gone: () => Effect<void, never, Tokens>; }; now: Date; }) => Later<boolean>)'.
-      Type 'number' is not assignable to type 'boolean'.
+    TS2322 Type '() => Effect.Effect<number, never, never>' is not assignable to type '"everyone" | ((message: { day: str ... ; inbox: string & $brand<"UserId">; }; gone: () => Effect<void, never, Tokens>; }; now: Date; }) => Later<Permission>)'.
+      Type 'number' is not assignable to type 'Permission'.
   a text message has a text
     TS2322 Type '{ content: () => Effect.Effect<{ title: string; }, never, never>; }' is not assignable to type '(Channel ... never, "news" | "preferences" | "secrets"> | undefined) & { content: () => Effect<{ title: string; }, never, never>; }'.
       Property 'text' is missing in type '{ title: string; }' but required in type '{ text: string; }'.

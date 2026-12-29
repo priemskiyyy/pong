@@ -10,6 +10,7 @@ import type { ListedChannels } from "src/types/internal/ListedChannels";
 import type { OpenData } from "src/types/internal/OpenData";
 import type { OpensOf } from "src/types/internal/OpensOf";
 import type { OwnContent } from "src/types/internal/OwnContent";
+import type { Permission } from "src/types/internal/Permission";
 import type { PersonOf } from "src/types/internal/PersonOf";
 import type { Question } from "src/types/internal/Question";
 import type { Kind } from "src/types/Kind";
@@ -33,12 +34,12 @@ export type NotificationOptions<
   to: Who;
   /** What it is about. The same data for the same person is sent once. If less than all of it decides that, see `unique`. */
   data: Data & CheckedFields<Data, Unlocked>;
-  /** Who may see it. Asked again right before every channel. */
+  /** Who may see it. Asked again right before every channel. A decision of `@priemskiyyy/grant` is an answer, too: with `unknown`, Pong asks again a minute later. */
   access:
     | "everyone"
     | ((
         message: Question<Data, PersonOf<Recipients[Who]>>,
-      ) => boolean | Promise<boolean>);
+      ) => Permission | Promise<Permission>);
   /** Where it goes, and when. */
   channels: ListedChannels<Channels, Recipients, Who, Names> & {
     [Name in keyof Channels]?: ChannelUse<

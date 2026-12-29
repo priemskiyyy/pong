@@ -1,5 +1,7 @@
+import type { Denial } from "src/types/internal/Denial";
+
 /**
- * What became of a message on one channel. `submitted` means that the provider took it, not that it arrived. `dropped` names what stopped it: one of ours, or one of your plugins. `failed` with `complained` did arrive, and then they complained. With `unwanted` it did not, because they had told the provider before.
+ * What became of a message on one channel. `submitted` means that the provider took it, not that it arrived. `dropped` names what stopped it: one of ours, or one of your plugins. If `access` answered with a no of `@priemskiyyy/grant`, it stands in `decision`. `failed` with `complained` did arrive, and then they complained. With `unwanted` it did not, because they had told the provider before.
  *
  * @example
  * ```ts
@@ -21,6 +23,7 @@ export type Outcome<PluginName extends string = never> =
         | "cancelled"
         | PluginName;
     }
+  | { status: "dropped"; by: "access"; decision: Denial }
   | { status: "skipped"; reason: "no-address" | "not-needed" | "not-live" }
   | {
       status: "failed";
