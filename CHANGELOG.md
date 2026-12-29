@@ -7,6 +7,10 @@
 - `access` also takes a decision of `@priemskiyyy/grant`, by its shape. `yes` sends. `no` does not, and `explain`, the timeline, the page and the command say why: the outcome has it in `decision`. `unknown` is not a no: it is asked again like a check that threw, and after four times the outcome is `failed`, `threw`. Nothing has to be changed, and nothing that is stored changes. Whoever reads outcomes by hand gets a new field only where `access` answers with a decision.
 - The page of `development()` no longer shows a message as sent and as waiting when it leaves while the page is read.
 
+### @priemskiyyy/pong-chime
+
+- Also takes `@priemskiyyy/chime` 0.2. The envelope is the same in both, so an app may have either of them, whatever the server has.
+
 ## @priemskiyyy/pong 0.1.0 - 2026-12-28
 
 - The public types, checked by more than 200 mistakes that do not compile, against the real Zod 4, Valibot, ArkType, `react-email` 6, `ts-pattern` and `effect` 4.
