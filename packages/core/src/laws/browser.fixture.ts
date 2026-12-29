@@ -1,6 +1,7 @@
 import { JSDOM } from "jsdom";
 import { ask } from "src/laws/page.fixture";
-import { expect, vi } from "vitest";
+import { waitFor } from "src/laws/waitFor.fixture";
+import { expect } from "vitest";
 
 /** The page as a browser has it, with its own script running. */
 export const openBrowser = async (port: number, path = "/") => {
@@ -51,9 +52,7 @@ export const openBrowser = async (port: number, path = "/") => {
     read,
     /** Until these words stand there. */
     waitFor: (selector: string, words: string | RegExp) =>
-      vi.waitFor(() => expect(read(selector)).toMatch(words), {
-        timeout: 5_000,
-      }),
+      waitFor(() => expect(read(selector)).toMatch(words)),
     press: (selector: string) => {
       const button = find(selector);
 

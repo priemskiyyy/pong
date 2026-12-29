@@ -2,6 +2,7 @@ import { channel, memory, plugin, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
 import { bob, none, toUser } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { waitBefore } from "src/races/app/waitBefore";
 import type { UserId } from "src/sample/ids/UserId";
 import type { Answer } from "src/types/Answer";
@@ -127,15 +128,12 @@ test("a thousand messages are leaving on another channel, as fast as they are ta
 
   const running = await worker.start();
 
-  await vi.waitUntil(() => log.length > 0, { interval: 1 });
+  await waitFor(() => expect(log).not.toHaveLength(0));
 
   const before = log.length;
 
   await notify.a.code({ to: bob, n: 1 }, none);
-  await vi.waitUntil(() => log.includes("sms"), {
-    interval: 5,
-    timeout: 30_000,
-  });
+  await waitFor(() => expect(log).toContain("sms"));
 
   if (running.status === "running") {
     await running.stop();

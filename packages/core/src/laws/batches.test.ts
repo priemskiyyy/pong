@@ -6,6 +6,7 @@ import { none } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
 import { postPeople } from "src/laws/small.fixture";
 import { standStill } from "src/laws/standStill.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { UserId } from "src/sample/ids/UserId";
 import type { Answer } from "src/types/Answer";
 import { expect, test } from "vitest";
@@ -520,7 +521,7 @@ test("nobody remembers the batch any more: nobody knows, and it is never sent ag
 
   const working = worker.advance("0m").catch(() => "dead");
 
-  await expect.poll(() => requests.length).toBe(1);
+  await waitFor(() => expect(requests).toHaveLength(1));
   die();
   answered.give();
 
@@ -561,7 +562,7 @@ test("the answer comes when everybody has given up: it is still written down", a
 
   const working = worker.advance("0m");
 
-  await expect.poll(() => requests.length).toBe(1);
+  await waitFor(() => expect(requests).toHaveLength(1));
   await web.advance("2h");
 
   expect(await listEnds(mailing)).toEqual([
@@ -603,7 +604,7 @@ test("the provider has the letter of one and says so late, while somebody else a
 
   const working = worker.advance("0m");
 
-  await expect.poll(() => requests.length).toBe(1);
+  await waitFor(() => expect(requests).toHaveLength(1));
   await web.advance("2h");
   answered.give();
   await working;
@@ -641,7 +642,7 @@ test("the provider refused one of them, and a slow server heard before that it h
 
   const working = worker.advance("0m");
 
-  await expect.poll(() => requests.length).toBe(1);
+  await waitFor(() => expect(requests).toHaveLength(1));
 
   await advanceUntil(web, () => requests.length === 2);
 
@@ -686,13 +687,13 @@ test("the provider refused one of them, and a slow server hears about the other 
 
   const working = worker.advance("0m");
 
-  await expect.poll(() => requests.length).toBe(1);
+  await waitFor(() => expect(requests).toHaveLength(1));
 
   await advanceUntil(web, () => requests.length === 2);
 
   const repeating = web.advance("1m");
 
-  await expect.poll(() => requests.length).toBe(3);
+  await waitFor(() => expect(requests).toHaveLength(3));
   answered.give();
   await working;
   again.give();
@@ -777,7 +778,7 @@ test("two workers find the same batch after a doubt: only one of them asks", asy
 
   const working = web.advance("1s");
 
-  await expect.poll(() => requests.length).toBe(2);
+  await waitFor(() => expect(requests).toHaveLength(2));
   await worker.advance("0m");
   answered.give();
   await working;
@@ -990,7 +991,7 @@ test("the provider said no to one of them, and the worker dies while it asks for
 
   const working = worker.advance("1m").catch(() => "dead");
 
-  await expect.poll(() => requests.length).toBe(2);
+  await waitFor(() => expect(requests).toHaveLength(2));
   die();
   answered.give();
 
@@ -1144,7 +1145,7 @@ test("the app cannot look up one of them for long: it goes alone, and that count
 
   const working = mailing.web.advance("0m");
 
-  await expect.poll(() => mailing.requests.length, { timeout: 5000 }).toBe(1);
+  await waitFor(() => expect(mailing.requests).toHaveLength(1));
 
   found.give();
   await working;
@@ -1420,9 +1421,9 @@ test("the app cannot look up one of them: the others do not wait for that", asyn
 
   const working = mailing.web.advance("0m");
 
-  await expect
-    .poll(() => listLetters(mailing), { timeout: 5000 })
-    .toEqual([["p1: Hello", "p3: Hello"]]);
+  await waitFor(() =>
+    expect(listLetters(mailing)).toEqual([["p1: Hello", "p3: Hello"]]),
+  );
 
   found.give();
   await working;

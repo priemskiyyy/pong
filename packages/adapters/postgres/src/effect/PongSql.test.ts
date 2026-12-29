@@ -11,6 +11,7 @@ import { hasCode } from "src/hasCode";
 import { postgres } from "src/postgres";
 import { createDatabase } from "src/testing/database.fixture";
 import { pretend } from "src/testing/pretend.fixture";
+import { waitForLock } from "src/testing/waitForLock.fixture";
 import { afterAll, beforeAll, beforeEach, vi } from "vitest";
 
 class ChangedMind extends Data.TaggedError("ChangedMind")<{ why: string }> {}
@@ -55,21 +56,6 @@ const count = Effect.promise(async () => {
   return rows[0];
 });
 
-/** Until somebody waits for a lock that another one has. */
-const waitForLock = Effect.promise(() =>
-  vi.waitFor(
-    async () => {
-      const { rows } = await pool.query(
-        `select from pg_stat_activity
-        where datname = current_database() and wait_event_type = 'Lock'`,
-      );
-
-      expect(rows).toHaveLength(1);
-    },
-    { timeout: 5_000 },
-  ),
-);
-
 beforeAll(() => postgres({ pool }).migrate());
 beforeEach(() => database.empty());
 afterAll(() => database.end());
@@ -92,7 +78,7 @@ describe("the transaction around a send", () => {
   });
 
   it.live("a plugin that hears of a send is not in its transaction", () => {
-    const written = vi.fn();
+    const isWritten = Latch.makeUnsafe();
 
     const mine = plugin({
       name: "mine",
@@ -101,7 +87,7 @@ describe("the transaction around a send", () => {
           const sql = yield* SqlClient.SqlClient;
 
           yield* sql`insert into heard (type) values (${type})`;
-          written();
+          yield* isWritten.open;
         }),
     });
 
@@ -114,11 +100,7 @@ describe("the transaction around a send", () => {
 
       yield* send("hello").pipe(
         // It is written while the transaction is still open.
-        Effect.andThen(
-          Effect.promise(() =>
-            vi.waitFor(() => expect(written).toHaveBeenCalledOnce()),
-          ),
-        ),
+        Effect.andThen(isWritten.await),
         Effect.andThen(Effect.fail(new ChangedMind({ why: "no money" }))),
         sql.withTransaction,
         Effect.flip,
@@ -266,7 +248,7 @@ describe("when somebody is interrupted", () => {
 
         const sending = yield* Effect.forkChild(send("hello"));
 
-        yield* waitForLock;
+        yield* Effect.promise(() => waitForLock(pool));
         yield* Fiber.interrupt(sending);
         yield* Effect.promise(() => other.query("rollback"));
         other.release();
@@ -298,7 +280,7 @@ describe("when somebody is interrupted", () => {
 
         const failing = yield* Effect.gen(function* () {
           forked.push(yield* Effect.forkDetach(send("late")));
-          yield* waitForLock;
+          yield* Effect.promise(() => waitForLock(pool));
           yield* Effect.promise(() => other.query("rollback"));
 
           return yield* Effect.fail("no");

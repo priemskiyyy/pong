@@ -4,6 +4,7 @@ import { hello } from "src/laws/hello.fixture";
 import { ann, bob, none, noon } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
 import { createPost, postPeople, toPostUser } from "src/laws/small.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { createTestPong } from "src/testing/createTestPong";
 import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
@@ -186,10 +187,10 @@ test("the database is away: a call says so, and a worker that stays goes on when
   const started = await worker.start();
 
   leave();
-  await vi.waitFor(() => expect(heard).toHaveBeenCalled());
+  await waitFor(() => expect(heard).toHaveBeenCalled());
   comeBack();
   await notify.a.posted({ to: bob, n: 1 }, none);
-  await vi.waitFor(() => expect(received).toHaveLength(1), { timeout: 5000 });
+  await waitFor(() => expect(received).toHaveLength(1));
 
   if (started.status === "running") {
     await started.stop();

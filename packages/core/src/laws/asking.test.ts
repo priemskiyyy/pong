@@ -4,9 +4,10 @@ import { hello } from "src/laws/hello.fixture";
 import { bob, none } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
 import { postPeople } from "src/laws/small.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import type { Duration } from "src/types/Duration";
 import type { StoredDelivery } from "src/types/StoredDelivery";
-import { expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 import { z } from "zod";
 
 const MANY = 100;
@@ -96,21 +97,27 @@ const startAsking = ({
 
       return found?.channels.post.at(-1)?.outcome.status;
     },
-    /** Runs a worker for so many milliseconds. */
-    workFor: async (duration: number) => {
+    /** A worker that runs until this is over. */
+    workDuring: async (wait: () => Promise<void>) => {
       const running = await worker.start();
 
       if (running.status === "failed") {
         throw running.error;
       }
 
-      await sleep(duration);
+      await wait();
       await running.stop();
     },
   };
 };
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 test("Vercel: run() says when to come back for the receipts, and waits for what the provider answers", async () => {
+  vi.useFakeTimers({ toFake: ["Date"] });
+
   const { worker, send, readStatus } = startAsking({
     after: "1s",
     // Longer than a worker rests.
@@ -128,7 +135,7 @@ test("Vercel: run() says when to come back for the receipts, and waits for what 
   expect(next).toBeInstanceOf(Date);
   expect(await readStatus(1)).toBe("submitted");
 
-  await sleep(1000);
+  vi.advanceTimersByTime(1000);
 
   expect(await worker.run()).toEqual({ next: null });
   expect(await readStatus(1)).toBe("delivered");
@@ -154,7 +161,7 @@ test("the provider takes long to answer about receipts: a code does not wait for
   await isAsked.given;
   await send(2);
 
-  await vi.waitFor(() => {
+  await waitFor(() => {
     expect(sent).toHaveLength(2);
   });
 
@@ -172,12 +179,19 @@ test("the store fails whenever somebody looks for receipts: that is heard, and t
     throw new Error("The store has a problem");
   });
 
-  const { send, workFor, sent } = startAsking({ find });
+  const { send, workDuring, sent } = startAsking({ find });
 
-  await send(1);
-  await workFor(500);
-  await send(2);
-  await workFor(500);
+  for (const n of [1, 2]) {
+    await send(n);
+    await workDuring(async () => {
+      await waitFor(() => {
+        expect(sent).toHaveLength(n);
+        expect(noise).toHaveBeenCalledTimes(n);
+      });
+      // It could look a few more times.
+      await sleep(500);
+    });
+  }
 
   // One worker each time, and each of them looks once.
   expect(find).toHaveBeenCalledTimes(2);
@@ -186,13 +200,25 @@ test("the store fails whenever somebody looks for receipts: that is heard, and t
 });
 
 test("somebody else has it locked for long: the worker rests between its looks", async () => {
-  const find = vi.fn(async () => []);
-  const { send, workFor } = startAsking({ find });
+  const looks: number[] = [];
+
+  const { send, workDuring } = startAsking({
+    find: async () => {
+      looks.push(performance.now());
+
+      return [];
+    },
+  });
 
   await send(1);
-  await workFor(1000);
+  await workDuring(() =>
+    waitFor(() => {
+      expect(looks.length).toBeGreaterThan(5);
+    }),
+  );
 
-  // About five looks a second.
-  expect(find.mock.calls.length).toBeLessThan(15);
-  expect(find.mock.calls.length).toBeGreaterThan(1);
+  const [first = 0, , , , , sixth = 0] = looks;
+
+  // About five looks a second, and never fifteen.
+  expect(sixth - first).toBeGreaterThan(5_000 / 15);
 });

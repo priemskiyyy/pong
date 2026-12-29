@@ -7,6 +7,7 @@ import { countHalves } from "src/runs/countHalves";
 import { sleep } from "src/runs/sleep";
 import { createTransaction } from "src/store/createTransaction";
 import { createDatabase } from "src/testing/database.fixture";
+import { waitForLock } from "src/testing/waitForLock.fixture";
 import { afterAll, beforeAll, beforeEach, expect, test } from "vitest";
 import { z } from "zod";
 
@@ -21,22 +22,6 @@ afterAll(() => database.end());
 
 const bob = { id: "bob" };
 const person = 'user:"bob"';
-
-/** Until one of the connections waits for a lock of another one. */
-const waitForLock = async () => {
-  for (;;) {
-    const { rowCount } = await pool.query(
-      `select from pg_stat_activity
-      where datname = current_database() and wait_event_type = 'Lock'`,
-    );
-
-    if (rowCount !== 0) {
-      return;
-    }
-
-    await sleep(5);
-  }
-};
 
 type Visit = { statement: number; come: () => Promise<unknown> };
 
@@ -57,7 +42,7 @@ const forgetWith = async ({ statement, come }: Visit) => {
               const visit = come();
 
               visits.push(visit);
-              await Promise.race([visit, waitForLock()]);
+              await Promise.race([visit, waitForLock(pool)]);
             }
 
             return query(text, values);

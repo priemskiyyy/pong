@@ -4,9 +4,10 @@ import { hello } from "src/laws/hello.fixture";
 import { bob, none, noon } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
 import { createPost, postPeople, toPostUser } from "src/laws/small.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { startWorld } from "src/testing/startWorld";
 import type { Answer } from "src/types/Answer";
-import { expect, test, vi } from "vitest";
+import { expect, test } from "vitest";
 import { z } from "zod";
 
 const sleep = (duration: number) =>
@@ -65,9 +66,11 @@ const startWatched = (send: () => Promise<Answer>) => {
 
 test("all places of a slow provider are taken, and more wait: the worker rests until one is free", async () => {
   const released = createSignal();
+  let asked = 0;
   let sent = 0;
 
   const { notify, worker, count } = startWatched(async () => {
+    asked += 1;
     await released.given;
     sent += 1;
 
@@ -80,17 +83,22 @@ test("all places of a slow provider are taken, and more wait: the worker rests u
 
   const running = await worker.start();
 
-  await sleep(300);
+  await waitFor(() => {
+    expect(asked).toBe(16);
+  });
 
   const before = count();
+  const began = performance.now();
 
-  await sleep(1000);
+  await waitFor(() => {
+    expect(count() - before).toBeGreaterThan(25);
+  });
 
-  const whileFull = count() - before;
+  const duration = performance.now() - began;
 
   released.give();
 
-  await vi.waitFor(() => {
+  await waitFor(() => {
     expect(sent).toBe(40);
   });
 
@@ -99,8 +107,7 @@ test("all places of a slow provider are taken, and more wait: the worker rests u
   }
 
   // Five looks a second, with a few transactions each. It was fifty looks.
-  expect(whileFull).toBeLessThan(50);
-  expect(whileFull).toBeGreaterThan(5);
+  expect(duration).toBeGreaterThan(500);
 });
 
 test("all places but one are taken for long, and a lot waits: whoever is done makes place at once", async () => {
@@ -152,7 +159,7 @@ test("the store goes away while something is on its way: run() ends only when th
     leave();
 
     // Until the worker has looked at it.
-    await vi.waitFor(() => {
+    await waitFor(() => {
       expect(count()).toBeGreaterThan(before);
     });
 

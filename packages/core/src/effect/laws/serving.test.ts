@@ -4,6 +4,7 @@ import { development } from "src/development";
 import { createHouse } from "src/effect/laws/house.fixture";
 import { PongStore } from "src/effect/utils/PongStore";
 import { findPort, press, readOutbox } from "src/laws/page.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { createTestPong } from "src/testing/createTestPong";
 import { afterEach, vi } from "vitest";
 
@@ -67,7 +68,7 @@ describe("the same app for the tools of the core", () => {
 
           yield* notify.rooms.invited({ to: bob, room });
           yield* Effect.promise(() =>
-            vi.waitFor(async () => {
+            waitFor(async () => {
               const { sent } = await readOutbox(port);
 
               expect(sent).toMatchObject([{ notification: "rooms.invited" }]);

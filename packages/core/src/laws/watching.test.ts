@@ -5,6 +5,8 @@ import type { Decision } from "src/index";
 import { openDesk } from "src/laws/desk.fixture";
 import { ask, findPort, press, readOutbox } from "src/laws/page.fixture";
 import { none } from "src/laws/people.fixture";
+import { createSignal } from "src/laws/signal.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { afterEach, expect, test, vi } from "vitest";
 
 const HOUR = 3_600_000;
@@ -51,14 +53,12 @@ test("what waits is on the page, however much came after it", async () => {
 
   await notify.a.hello({ to: bob, title: "Wake up" }, { ...none, at: morning });
   await notify.a.later({ to: bob, title: "Important" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).sent).toHaveLength(1),
   );
   await notify.a.hello({ to: listPeople(600), title: "Hi" }, none);
-  await vi.waitFor(
-    async () => expect((await readOutbox(port)).waiting).toHaveLength(2),
-    { timeout: 60_000 },
-  );
+  // It comes back when everything that is due was sent. To ask the page itself until then would hold up the worker.
+  await press(port, "/skip", "by=1s");
 
   // One of them was not sent anywhere yet, and the other one was on a phone.
   expect((await readOutbox(port)).waiting).toMatchObject([
@@ -83,7 +83,7 @@ test("after a restart, the clock goes on where the store has stopped", async () 
 
   await press(first.port, "/skip", "by=1d");
   await first.notify.a.hello({ to: bob, title: "One" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(first.port)).sent).toHaveLength(1),
   );
   await first.stop();
@@ -92,7 +92,7 @@ test("after a restart, the clock goes on where the store has stopped", async () 
   const second = await start({ store });
 
   await second.notify.a.hello({ to: bob, title: "Two" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(second.port)).sent).toHaveLength(2),
   );
 
@@ -153,7 +153,7 @@ test("a plugin is not blamed for the hour that a provider was busy", async () =>
   });
 
   await notify.a.hello({ to: bob, title: "Hi" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).waiting).toMatchObject([
       { held: { by: "hold" } },
     ]),
@@ -178,7 +178,7 @@ test("a letter says what was in it, also if nobody knows whether it arrived", as
 
   await press(port, "/fail", "channel=push&how=crash-after-submit");
   await notify.a.hello({ to: bob, title: "Hi" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).stopped).toHaveLength(1),
   );
 
@@ -191,7 +191,7 @@ test("a slow channel holds up neither the clock nor the end", async () => {
   const { notify, port, stop } = await start({ rate: "1/s" });
 
   await notify.a.hello({ to: listPeople(30), title: "Hi" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).sent).not.toHaveLength(0),
   );
 
@@ -200,15 +200,19 @@ test("a slow channel holds up neither the clock nor the end", async () => {
   await press(port, "/skip", "by=10s");
 
   const { sent } = await readOutbox(port);
+  const times = sent.map(({ at }) => Date.parse(at));
+  const seconds = (Math.max(...times) - Math.min(...times)) / 1_000;
 
   // Its own speed is kept, but on the clock of the page.
   expect(sent.length).toBeGreaterThanOrEqual(10);
-  expect(sent.length).toBeLessThanOrEqual(14);
+  expect(sent.length).toBeLessThanOrEqual(seconds + 2);
   await stop();
   expect(performance.now() - before).toBeLessThan(3_000);
 }, 20_000);
 
 test("the app can stop at any time, however much is due", async () => {
+  const hasLeft = createSignal();
+
   // All of them together take five seconds.
   const slow = plugin({
     name: "slow",
@@ -217,15 +221,17 @@ test("the app can stop at any time, however much is due", async () => {
 
       return { status: "go" };
     },
+    after: ({ type }) => {
+      if (type === "outcome") {
+        hasLeft.give();
+      }
+    },
   });
 
-  const { notify, port, stop } = await start({ plugins: [slow] });
+  const { notify, stop } = await start({ plugins: [slow] });
 
   await notify.a.hello({ to: listPeople(2_000), title: "Hi" }, none);
-  await vi.waitFor(
-    async () => expect((await readOutbox(port)).sent).not.toHaveLength(0),
-    { timeout: 20_000 },
-  );
+  await hasLeft.given;
 
   const before = performance.now();
 
@@ -240,7 +246,7 @@ test("one error is on the page once, however often somebody started the worker",
 
   expect(await worker.start()).toMatchObject({ status: "failed" });
   await notify.a.broken({ to: bob, title: "Hi" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect((await readOutbox(port)).errors).not.toHaveLength(0),
   );
   expect((await readOutbox(port)).errors).toHaveLength(1);
@@ -253,7 +259,7 @@ test("what was forgotten is gone from the page as well", async () => {
 
   await notify.a.hello({ to: bob, title: "A diagnosis" }, none);
   await notify.a.broken({ to: bob, title: "Hi" }, none);
-  await vi.waitFor(async () =>
+  await waitFor(async () =>
     expect(await readOutbox(port)).toMatchObject({
       sent: [{ to: bob, letter: { content: { title: "A diagnosis" } } }],
       errors: [{ to: bob }],

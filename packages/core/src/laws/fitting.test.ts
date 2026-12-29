@@ -2,6 +2,7 @@ import { HANDS } from "src/engine/HANDS";
 import { accept, startMailing } from "src/laws/mailing.fixture";
 import { none } from "src/laws/people.fixture";
 import { createSignal } from "src/laws/signal.fixture";
+import { waitFor } from "src/laws/waitFor.fixture";
 import { expect, test } from "vitest";
 
 type Mailing = ReturnType<typeof startMailing>;
@@ -122,9 +123,9 @@ test("whoever goes alone is slow, and all hands are full of them: the others do 
 
   const working = mailing.web.advance("0m");
 
-  await expect
-    .poll(() => mailing.requests.map(({ type }) => type), { timeout: 5000 })
-    .toContain("batch");
+  await waitFor(() =>
+    expect(mailing.requests.map(({ type }) => type)).toContain("batch"),
+  );
 
   answered.give();
   await working;
