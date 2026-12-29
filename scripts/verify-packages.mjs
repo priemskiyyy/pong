@@ -195,6 +195,10 @@ try {
       ...(existsSync(skills) ? readdirSync(skills) : []).map(
         (name) => `skills/${name}/SKILL.md`,
       ),
+      // What is built in goes out as a copy, and MIT asks for its notice in every copy.
+      ...(files.some((file) => file.startsWith("dist/noon/"))
+        ? ["dist/noon/LICENSE"]
+        : []),
     ]) {
       assert(files.includes(required), `${manifest.name} ships no ${required}`);
     }

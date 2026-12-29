@@ -10,7 +10,7 @@
 - **Breaking:** a time that the clocks skip in spring is the first moment after it. With clocks that go from 02:00 to 03:00, `{ next: "02:30" }`, `{ on, time: "02:30" }` and quiet hours until 02:30 mean 03:00 in that night, and not 03:30.
 - **Breaking:** where the clocks go back in autumn, a time comes twice, and `next` only takes the first one, so nothing goes out twice in that night. An app that plans the next one after each sent two of them, and now sends one. Whoever asks for `{ next: "02:30" }` after the first one gets the one of the day after, also at 02:15 the second time. `on` took the first one before, and quiet hours still end at whichever comes next.
 - A duration can be in milliseconds: `"500ms"`.
-- Times come from `@priemskiyyy/noon`, which is built into the package. There is nothing to install.
+- Times come from `@priemskiyyy/noon`, which is built into the package. There is nothing to install. Its license is in the package, in `dist/noon`.
 
 ## @priemskiyyy/pong 0.1.0 - 2026-12-28
 
