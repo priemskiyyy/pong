@@ -383,6 +383,14 @@ export const mutations = [
     noticed: ["laws/worker", "oracles/time"],
   },
   {
+    law: 3,
+    bug: "a refused group says of those who saw it that it failed for them",
+    file: `${engine}/settling/settle.ts`,
+    before: "if (stopped === null) {",
+    after: "if (true) {",
+    noticed: ["laws/leaving", "oracles/ends"],
+  },
+  {
     law: 16,
     bug: "tried again although it is useless",
     file: `${engine}/settling/isRemembered.ts`,

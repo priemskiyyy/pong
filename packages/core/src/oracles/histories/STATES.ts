@@ -24,4 +24,5 @@ export const STATES = [
   "nobody knows",
   "useless before the provider took it",
   "a code in the middle of a crowd",
+  "seen while nobody knew whether it arrived",
 ];

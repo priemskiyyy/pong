@@ -366,6 +366,38 @@ test("one of two is seen while nobody knows if they arrived: it is still asked a
   expect((await town.explain(pair.other)).at(-1)).toEqual(TAKEN);
 });
 
+test.each(["seen", "cancel"] satisfies ("seen" | "cancel")[])(
+  "%s for one of two while nobody knows if they arrived, and then the provider refuses: it failed for the other one",
+  async (stop) => {
+    const town = startLeaving(
+      async (attempt) => {
+        if (attempt === 1) {
+          breakDown();
+        }
+
+        return REFUSED;
+      },
+      { idempotent: "24h" },
+    );
+
+    await town.letter(pair.one, none);
+    await town.letter(pair.other, none);
+    await town.one.advance("0m");
+    await town.letter[stop](pair.one);
+    await town.one.advance("1h");
+
+    expect(town.requests).toHaveLength(2);
+    expect((await town.explain(pair.one)).at(-1)).toEqual({
+      status: "dropped",
+      by: stop === "seen" ? "seen" : "cancelled",
+    });
+    expect((await town.explain(pair.other)).at(-1)).toEqual({
+      status: "failed",
+      reason: "refused",
+    });
+  },
+);
+
 test("one of two is cancelled before they leave: explain says nothing of the kind about the other one", async () => {
   const town = startLeaving(async () => TAKEN);
 
