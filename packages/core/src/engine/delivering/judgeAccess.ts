@@ -10,7 +10,8 @@ type Reading<Because extends string, Read> = {
 };
 
 const isTexts = (value: unknown): value is string[] =>
-  Array.isArray(value) && value.every((one) => typeof one === "string");
+  Array.isArray(value) &&
+  value.every((one: unknown) => typeof one === "string");
 
 const DENIALS = new Map<unknown, (answer: Values) => Denial | null>(
   Object.entries({
