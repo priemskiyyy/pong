@@ -1,3 +1,4 @@
+import { Grant, me, resource } from "@priemskiyyy/grant";
 import { describeOutcome } from "src/development/page/describeOutcome";
 import { hello } from "src/laws/hello.fixture";
 import { bob, noon, none } from "src/laws/people.fixture";
@@ -6,6 +7,51 @@ import { pong } from "src/sample/pong";
 import { createTestPong } from "src/testing/createTestPong";
 import type { Permission } from "src/types/internal/Permission";
 import { afterEach, expect, test, vi } from "vitest";
+
+type File = {
+  id: string;
+  owner: string;
+  team: string;
+  isClosed: boolean;
+  note: string;
+  price: number;
+};
+
+/** The real one, so whatever it says differently in another version is noticed here. */
+const grant = new Grant({
+  resources: {
+    file: resource<File>()({
+      can: ["read", "change"],
+      roles: {
+        viewer: ["read"],
+        author: { change: { owner: me, team: "t1" } },
+        editor: ["read", "change"],
+        owner: ["read", "change"],
+      },
+      never: { change: { closed: { isClosed: true } } },
+      only: { note: { write: ["owner"] }, price: { write: ["owner"] } },
+    }),
+  },
+});
+
+const file: File = {
+  id: "f1",
+  owner: "ann",
+  team: "t1",
+  isClosed: false,
+  note: "",
+  price: 5,
+};
+
+const as = (role: string) =>
+  grant.with({ who: { id: bob.id }, held: [{ role, on: "everywhere" }] }).file;
+
+const notLoaded = grant.blank().file.read(file);
+
+/** The one from the database came without two of the fields that the rule looks at. */
+const notWhole = as("author").change(
+  pretend({ ...file, owner: undefined, team: undefined }),
+);
 
 /** One notification, and somebody who answers for the rights. */
 const startAsking = (answer: () => unknown) => {
@@ -48,7 +94,7 @@ afterEach(() => {
 });
 
 test("a decision that says yes: it goes", async () => {
-  const { send, advance, outbox } = startAsking(() => ({ status: "yes" }));
+  const { send, advance, outbox } = startAsking(() => as("viewer").read(file));
 
   await send();
   await advance("1m");
@@ -58,23 +104,23 @@ test("a decision that says yes: it goes", async () => {
 
 test.each([
   {
-    decision: { status: "no", because: "role", needs: ["editor", "owner"] },
-    words: "it takes the role editor or owner",
+    decision: as("viewer").change(file),
+    words: "it takes the role author or editor or owner",
   },
   {
     decision: { status: "no", because: "role", needs: [] },
     words: "no role allows it",
   },
   {
-    decision: { status: "no", because: "row" },
+    decision: as("author").change(file),
     words: "their role does not allow it for this one",
   },
   {
-    decision: { status: "no", because: "never", rule: "closed" },
+    decision: as("editor").change({ ...file, isClosed: true }),
     words: 'the rule "closed" forbids it',
   },
   {
-    decision: { status: "no", because: "field", fields: ["note", "price"] },
+    decision: as("editor").change(file, { fields: ["note", "price"] }),
     words: "it has note and price in it",
   },
 ])(
@@ -100,10 +146,7 @@ test.each([
   },
 );
 
-test.each([
-  { status: "unknown", because: "rights" },
-  { status: "unknown", because: "fields", fields: ["owner"] },
-])(
+test.each([notLoaded, notWhole])(
   "nobody knows, because of the $because: it waits, and goes once somebody does",
   async (decision) => {
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -127,15 +170,11 @@ test.each([
 
 test.each([
   {
-    decision: { status: "unknown", because: "rights" },
+    decision: notLoaded,
     words: "the rights of this person are not loaded",
   },
   {
-    decision: {
-      status: "unknown",
-      because: "fields",
-      fields: ["owner", "team"],
-    },
+    decision: notWhole,
     words: "it was asked about something without owner and team",
   },
 ])(
