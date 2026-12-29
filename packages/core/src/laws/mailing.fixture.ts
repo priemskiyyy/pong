@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { HeldClock } from "src/engine/time/HeldClock";
 import { workThrough } from "src/engine/values/workThrough";
 import {
@@ -18,7 +19,6 @@ import { UserId } from "src/sample/ids/UserId";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
 import { startWorld } from "src/testing/startWorld";
 import type { Answer } from "src/types/Answer";
-import type { Duration } from "src/types/Duration";
 import type { Outgoing } from "src/types/Outgoing";
 import type { Rate } from "src/types/Rate";
 import { z } from "zod";

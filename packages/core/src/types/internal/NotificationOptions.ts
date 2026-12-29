@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Hint } from "src/types/Hint";
 import type { Around } from "src/types/internal/Around";
 import type { ChannelUse } from "src/types/internal/ChannelUse";

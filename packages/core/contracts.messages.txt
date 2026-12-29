@@ -118,7 +118,7 @@ src/contracts/notification.contracts.ts
   a sign-in code that waits for the next one
     TS2353 Object literal may only specify known properties, and 'by' does not exist in type 'Hint<"Only kind: \"activity\" can be grouped">'.
   a time without a unit
-    TS2322 Type '"5"' is not assignable to type '`${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+    TS2322 Type '"5"' is not assignable to type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
   a typo in the content
     TS2339 Property 'nmae' does not exist on type 'Room'.
   a message opens no room
@@ -146,7 +146,7 @@ src/contracts/notification.contracts.ts
   news says how to leave, other messages have nothing to leave
     TS2339 Property 'unsubscribe' does not exist on type '{ message: Message; room: Room; to: { addresses: { push: { toke ... e: string; locale: "en" | "uk"; zone: string; }; now: Date; count: number; all: { message: Message; room: Room; }[]; }'.
   five, but in what time?
-    TS2741 Property 'within' is missing in type '{ max: number; }' but required in type '{ max: number; within: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+    TS2741 Property 'within' is missing in type '{ max: number; }' but required in type '{ max: number; within: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
   still true? a typo
     TS2339 Property 'opne' does not exist on type 'Message'.
 src/contracts/person.contracts.ts
@@ -290,10 +290,13 @@ src/contracts/sending.contracts.ts
       Source has 0 element(s) but target requires 1.
   a clock without a time
     TS2322 Type '{ next: "nine"; }' is not assignable to type 'At'.
-      Type '"nine"' is not assignable to type '`${number}:${number}`'.
+      Type '"nine"' is not assignable to type '"00:00" | "00:01" | "00:02" | "00:03" | "00:04" | "00:05" | "00:06" | ... 23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59" | undefined'.
+  a clock shows 09:00
+    TS2322 Type '{ next: "9:00"; }' is not assignable to type 'At'.
+      Type '"9:00"' is not assignable to type '"00:00" | "00:01" | "00:02" | "00:03" | "00:04" | "00:05" | "00:06" | ... 1" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59" | undefined'. Did you mean '"09:00"'?
   on that day, but when?
     TS2322 Type '{ on: string; }' is not assignable to type 'At'.
-      Property 'time' is missing in type '{ on: string; }' but required in type '{ on: string; time: `${number}:${number}`; next?: never; }'.
+      Property 'time' is missing in type '{ on: string; }' but required in type '{ on: string; time: "00:00" | "00:0 ... " | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; next?: never; }'.
   the next time, or on that day?
     TS2322 Type '{ next: "09:00"; on: string; }' is not assignable to type 'At'.
       Type 'string' is not assignable to type 'undefined'.
@@ -369,10 +372,10 @@ src/contracts/timing.contracts.ts
     TS2322 Type 'string' is not assignable to type 'Hint<"kind: \"urgent\" cannot wait">'.
   an hour later, and also if they saw it? nobody said
     TS2322 Type '{ after: "1h"; }' is not assignable to type 'ChannelUse<OwnContent<Channel<string & $brand<"Email">, Ema ... ame: string; locale: "en" | "uk"; zone: string; }, "activity">, "activity", never, "news" | "preferences" | "secrets">'.
-      Property 'unless' is missing in type '{ after: "1h"; }' but required in type '{ after: `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
+      Property 'unless' is missing in type '{ after: "1h"; }' but required in type '{ after: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
   unless seen, but right away
     TS2322 Type '{ unless: "seen"; }' is not assignable to type 'ChannelUse<OwnContent<Channel<string & $brand<"Email">,  ... ame: string; locale: "en" | "uk"; zone: string; }, "activity">, "activity", never, "news" | "preferences" | "secrets">'.
-      Property 'after' is missing in type '{ unless: "seen"; }' but required in type '{ after: `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
+      Property 'after' is missing in type '{ unless: "seen"; }' but required in type '{ after: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; unless: "seen"; }'.
   two places for the time: with content, it stands in `when`
     TS2322 Type '() => { subject: string; body: string; }' is not assignable to type 'Hint<"Write when: { after, unless } next to content">'.
   off, and an hour later: the time stands in `when`

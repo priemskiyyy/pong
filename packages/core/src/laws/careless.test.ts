@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { HeldClock } from "src/engine/time/HeldClock";
 import { channel, memory, plugin, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
@@ -6,7 +7,6 @@ import { createPost, postPeople } from "src/laws/small.fixture";
 import { pong } from "src/sample/pong";
 import { createTestPong } from "src/testing/createTestPong";
 import { startWorld } from "src/testing/startWorld";
-import type { Duration } from "src/types/Duration";
 import type { PongEvent } from "src/types/PongEvent";
 import { expect, test } from "vitest";
 import { z } from "zod";

@@ -6,6 +6,11 @@
 
 - `access` also takes a decision of `@priemskiyyy/grant`, by its shape. `yes` sends. `no` does not, and `explain`, the timeline, the page and the command say why: the outcome has it in `decision`. `unknown` is not a no: it is asked again like a check that threw, and after four times the outcome is `failed`, `threw`. Nothing has to be changed, and nothing that is stored changes. Whoever reads outcomes by hand gets a new field only where `access` answers with a decision.
 - The page of `development()` no longer shows a message as sent and as waiting when it leaves while the page is read.
+- **Breaking:** a time of the day has two digits for the hour. Write `"08:00"` for `"8:00"` in `at` and `quietHours()`, also for hours that come from your database: what is written otherwise does not compile, and is refused when it runs. Correct the hours in your database before you update: for whoever has `"8:00"` there, `quietHours()` throws, and their messages wait until they expire. A time that was sent before is stored as a moment, so nothing that waits changes.
+- **Breaking:** a time that the clocks skip in spring is the first moment after it. With clocks that go from 02:00 to 03:00, `{ next: "02:30" }`, `{ on, time: "02:30" }` and quiet hours until 02:30 mean 03:00 in that night, and not 03:30.
+- **Breaking:** where the clocks go back in autumn, a time comes twice, and `next` only takes the first one, so nothing goes out twice in that night. An app that plans the next one after each sent two of them, and now sends one. Whoever asks for `{ next: "02:30" }` after the first one gets the one of the day after, also at 02:15 the second time. `on` took the first one before, and quiet hours still end at whichever comes next.
+- A duration can be in milliseconds: `"500ms"`.
+- Times come from `@priemskiyyy/noon`, which is built into the package. There is nothing to install.
 
 ## @priemskiyyy/pong 0.1.0 - 2026-12-28
 

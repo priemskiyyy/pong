@@ -46,12 +46,9 @@ oracleProperty({
   },
   owns: [
     "src/engine/delivering/takeDue.ts",
-    "src/engine/plugins/waitUntilMorning.ts",
     "src/engine/sending/findPlace.ts",
     "src/engine/sending/getStart.ts",
     "src/engine/settling/tellFollowers.ts",
-    "src/engine/time/findNextTime.ts",
-    "src/engine/time/getLocalTime.ts",
     "src/engine/working/drain.ts",
     "src/engine/working/findNext.ts",
     "src/engine/working/getNextTime.ts",

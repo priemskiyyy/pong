@@ -38,6 +38,12 @@ export const verifySending = () => {
 
   notify.chat.newMessage(
     { to: bob, message, room },
+    // @ts-expect-error a clock shows 09:00
+    { tx, at: { next: "9:00" } },
+  );
+
+  notify.chat.newMessage(
+    { to: bob, message, room },
     { tx, at: { on: "2026-03-03", time: "09:00" } },
   );
 

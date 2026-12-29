@@ -1,4 +1,4 @@
-import type { Clock } from "src/types/Clock";
+import type { Clock } from "@priemskiyyy/noon";
 
 /**
  * A part of the day, over midnight if `until` is earlier than `from`.

@@ -242,6 +242,7 @@ export const skip = ({ to, day }: Given) =>
 
 - `at: { on: "2026-03-03", time: "09:00" }` is nine o'clock on that day, where the person is. Pong reads their `zone` from `people`, so do no arithmetic with it. For whom that moment is over, it goes out now, and `expires` counts from now.
 - `at: { next: "09:00" }` is the next time that it is nine where the person is, so it can be today. In the evening here, that is still this morning's date in Honolulu. If you mean a certain day, say `on`.
+- Write `"08:00"`, and not `"8:00"`. In the night in which the clocks skip `"02:30"`, it goes at 03:00, as soon as they have moved. In the night in which they show it twice, the first one counts: whoever asks for the next one after that gets the one of the day after.
 - `at: new Date(...)` is the same moment for everybody.
 - `relevant` is asked right before each channel: is it still true? `access` asks: may they see it? It can answer with a decision of `@priemskiyyy/grant`, and `unknown` there is not a no: Pong asks again a minute later. Both read the data of that moment, and `now` is its time: `relevant: ({ party, now }) => party.starts > now`. Never ask `Date.now()` there or in `content`. In a test, in a plan and in the preview, only `now` is right.
 - The same call with an `at` moves what still waits, and the answer is `moved`, also with the same time. Once nothing waits any more, it is a `duplicate`. Nobody gets it twice because of that.

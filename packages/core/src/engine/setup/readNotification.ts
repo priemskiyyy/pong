@@ -1,8 +1,8 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { readField } from "src/engine/setup/readField";
 import { readPlan } from "src/engine/setup/readPlan";
 import { refuseCircles } from "src/engine/setup/refuseCircles";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
-import type { Duration } from "src/types/Duration";
+import { readDuration } from "src/engine/time/readDuration";
 import type { ChannelPlan } from "src/types/internal/ChannelPlan";
 import type { NotificationDefinition } from "src/types/internal/NotificationDefinition";
 import type { NotificationImplementation } from "src/types/internal/NotificationImplementation";
@@ -49,14 +49,14 @@ export const readNotification = (
     group:
       group === undefined
         ? null
-        : { by: group.by, within: toMilliseconds(group.within) },
+        : { by: group.by, within: readDuration(group.within) },
     unique: unique ?? null,
-    expires: toMilliseconds(expires ?? EXPIRES[kind]),
+    expires: readDuration(expires ?? EXPIRES[kind]),
     relevant: relevant ?? null,
     limit:
       limit === undefined
         ? null
-        : { max: limit.max, within: toMilliseconds(limit.within) },
-    again: again === undefined ? null : { after: toMilliseconds(again.after) },
+        : { max: limit.max, within: readDuration(limit.within) },
+    again: again === undefined ? null : { after: readDuration(again.after) },
   };
 };

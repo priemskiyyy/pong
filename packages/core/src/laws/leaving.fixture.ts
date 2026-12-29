@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { HeldClock } from "src/engine/time/HeldClock";
 import { channel, memory, plugin, Pong } from "src/index";
 import { hello } from "src/laws/hello.fixture";
@@ -6,7 +7,6 @@ import { postPeople, toPostUser } from "src/laws/small.fixture";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
 import { startWorld } from "src/testing/startWorld";
 import type { Answer } from "src/types/Answer";
-import type { Duration } from "src/types/Duration";
 import { z } from "zod";
 
 /** Two servers and one provider, whose answer the test writes: whatever happens in there happens while the request is on its way. */

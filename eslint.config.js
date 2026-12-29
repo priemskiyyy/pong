@@ -233,7 +233,10 @@ export default tseslint.config(
         ...restrictions,
         reexport,
         oneExport,
-        foreign("^src\\u002F(?!effect)", "The core depends on nothing."),
+        foreign(
+          "^(src\\u002F(?!effect)|@priemskiyyy\\u002Fnoon$)",
+          "The core depends on nothing. Only Noon is built into it.",
+        ),
       ],
     },
   },
@@ -247,7 +250,7 @@ export default tseslint.config(
         reexport,
         oneExport,
         foreign(
-          "^(src\\u002F(?!effect)|node:)",
+          "^(src\\u002F(?!effect)|node:|@priemskiyyy\\u002Fnoon$)",
           "What runs on your own computer depends on Node and on the core.",
         ),
       ],

@@ -1,8 +1,7 @@
+import { noon } from "@priemskiyyy/noon";
 import type { Choice } from "src/development/preview/types/Choice";
 import { createEnvironment } from "src/engine/createEnvironment";
 import { foretell } from "src/engine/planning/foretell";
-import { findNextTime } from "src/engine/time/findNextTime";
-import { readClock } from "src/engine/time/readClock";
 import { describeError } from "src/engine/values/describeError";
 import { toPersonKey } from "src/engine/values/toPersonKey";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
@@ -61,8 +60,7 @@ export const askWhen = async (
   const { zone } = person.item;
   const key = toPersonKey(notification.who, person.item);
   const database = new MemoryDatabase();
-  const now = findNextTime({ now: Date.now(), time: readClock(clock), zone });
-  const sent = new Date(now);
+  const sent = noon(zone).next(clock);
 
   // What is wrong with it stands beside its words already.
   if (occasion.item.status === "invalid") {
@@ -81,7 +79,7 @@ export const askWhen = async (
         app: stage(app, choice),
         database,
         history,
-        environment: createEnvironment(() => now),
+        environment: createEnvironment(() => sent.getTime()),
       },
       { name, person: key, input: occasion.item.example.data },
     );
