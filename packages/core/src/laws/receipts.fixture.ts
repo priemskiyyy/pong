@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { HeldClock } from "src/engine/time/HeldClock";
 import { channel, memory, plugin, Pong } from "src/index";
 import type { Confirmation } from "src/index";
@@ -8,7 +9,6 @@ import { pretend } from "src/laws/pretend.fixture";
 import { UserId } from "src/sample/ids/UserId";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
 import { startWorld } from "src/testing/startWorld";
-import type { Duration } from "src/types/Duration";
 import { z } from "zod";
 
 const MANY = 1000;

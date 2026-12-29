@@ -1,7 +1,7 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { none } from "src/laws/people.fixture";
 import { pretend } from "src/laws/pretend.fixture";
 import { ann, bob, startReceipts } from "src/laws/receipts.fixture";
-import type { Duration } from "src/types/Duration";
 import { expect, test } from "vitest";
 
 const one = { to: bob, n: 1 };

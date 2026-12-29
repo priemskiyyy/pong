@@ -1,11 +1,10 @@
+import { is } from "@priemskiyyy/noon";
 import type { Choice } from "src/development/preview/types/Choice";
 import { getNotification } from "src/engine/getNotification";
 import { readSettings } from "src/engine/person/readSettings";
-import { readClock } from "src/engine/time/readClock";
 import { listOccasions } from "src/examples/listOccasions";
 import type { AppImplementation } from "src/types/internal/AppImplementation";
 import type { Showcase } from "src/types/internal/Showcase";
-import { PongError } from "src/utils/PongError";
 
 const NOON = "12:00";
 
@@ -20,24 +19,6 @@ const pick = <Item>(list: Item[], place: string | null) => {
   }
 
   return { list, index, item };
-};
-
-const readTime = (clock: string | null) => {
-  if (clock === null) {
-    return NOON;
-  }
-
-  try {
-    readClock(clock);
-
-    return clock;
-  } catch (error) {
-    if (error instanceof PongError) {
-      return NOON;
-    }
-
-    throw error;
-  }
 };
 
 /** What is on for this person until they change it, or `null` if they cannot. */
@@ -86,6 +67,7 @@ export const readChoice = async (
   const wanted = search.get("notification") ?? first;
   const name = app.notifications.has(wanted) ? wanted : first;
   const notification = getNotification(app, name);
+  const time = search.get("time");
   const occasions = await listOccasions(app, name, examples.get(name) ?? []);
 
   return {
@@ -93,7 +75,7 @@ export const readChoice = async (
     notification,
     person: pick(people.get(notification.who) ?? [], search.get("person")),
     occasion: pick(occasions, search.get("example")),
-    clock: readTime(search.get("time")),
+    clock: is.clock(time) ? time : NOON,
     wants: readWants(readDefaults(app, name), search),
   };
 };

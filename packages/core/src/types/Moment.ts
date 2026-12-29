@@ -1,4 +1,4 @@
-import type { Duration } from "src/types/Duration";
+import type { Duration } from "@priemskiyyy/noon";
 import type { Kind } from "src/types/Kind";
 import type { Recipient } from "src/types/Recipient";
 

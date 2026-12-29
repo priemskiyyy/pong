@@ -1,6 +1,6 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { Answer } from "src/types/Answer";
 import type { Confirms } from "src/types/Confirms";
-import type { Duration } from "src/types/Duration";
 import type { OutputOf } from "src/types/internal/OutputOf";
 import type { Opens } from "src/types/Opens";
 import type { Outgoing } from "src/types/Outgoing";

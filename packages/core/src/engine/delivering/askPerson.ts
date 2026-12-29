@@ -7,7 +7,7 @@ import { listAddresses } from "src/engine/people/listAddresses";
 import { loadPeople } from "src/engine/people/loadPeople";
 import { readMemory } from "src/engine/readMemory";
 import { refuse } from "src/engine/setup/refuse";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import type { Asked } from "src/types/internal/Asked";
 import type { Choice } from "src/types/internal/Choice";
 import type { Engine } from "src/types/internal/Engine";
@@ -41,7 +41,7 @@ export const askPerson = async (
   const preference = getPreference(app, choices, { name, channel });
 
   const count = async (within: string) => {
-    const duration = toMilliseconds(within);
+    const duration = readDuration(within);
 
     // It would count too few, and nobody would ever notice.
     if (duration > readMemory(store).messages) {

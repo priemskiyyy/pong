@@ -15,4 +15,11 @@ export default defineConfig({
   unbundle: true,
   clean: true,
   sourcemap: true,
+  // Any other package that gets in would be a mistake, and fails the build.
+  deps: { onlyBundle: ["@priemskiyyy/noon"] },
+  outputOptions: {
+    // Without this its files would lie under a path of pnpm with the version in it.
+    entryFileNames: ({ name }) =>
+      `${name.replace(/^node_modules\/.*\/noon\/dist\//, "noon/")}.js`,
+  },
 });

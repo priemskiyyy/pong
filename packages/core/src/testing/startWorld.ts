@@ -1,3 +1,4 @@
+import type { Duration } from "@priemskiyyy/noon";
 import { createRespond } from "src/engine/answering/createRespond";
 import { createEngine } from "src/engine/createEngine";
 import { createPerson } from "src/engine/person/createPerson";
@@ -6,14 +7,13 @@ import { StandIn } from "src/engine/planning/StandIn";
 import { createNotify } from "src/engine/serving/createNotify";
 import { createWebhooks } from "src/engine/serving/createWebhooks";
 import type { HeldClock } from "src/engine/time/HeldClock";
-import { toMilliseconds } from "src/engine/values/toMilliseconds";
+import { readDuration } from "src/engine/time/readDuration";
 import { MemoryDatabase } from "src/store/MemoryDatabase";
 import type { MemoryTransaction } from "src/store/MemoryTransaction";
 import { advance } from "src/testing/advance";
 import { findGiven } from "src/testing/findGiven";
 import { runInDatabase } from "src/testing/runInDatabase";
 import { Timeline } from "src/testing/Timeline";
-import type { Duration } from "src/types/Duration";
 import type { AnyServed } from "src/types/internal/AnyServed";
 import type { PeopleOf } from "src/types/internal/PeopleOf";
 import type { TestPong } from "src/types/TestPong";
@@ -130,7 +130,7 @@ export function startWorld(
       }
     },
     advance: async (by: Duration) => {
-      await advance(engine, clock, toMilliseconds(by));
+      await advance(engine, clock, readDuration(by));
 
       const [error] = errors.splice(0);
 

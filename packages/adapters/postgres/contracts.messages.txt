@@ -20,13 +20,13 @@ src/contracts/transactions.contracts.ts
     TS2554 Expected 2 arguments, but got 1.
   Drizzle writes a statement with its own sql
     TS2769 No overload matches this call.
-      Object literal may only specify known properties, and 'db' does not exist in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+      Object literal may only specify known properties, and 'db' does not exist in type '{ sql: PostgresJs; history?: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
   there is nothing to talk to Postgres with
     TS2769 No overload matches this call.
-      Property 'sql' is missing in type '{}' but required in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+      Property 'sql' is missing in type '{}' but required in type '{ sql: PostgresJs; history?: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
   a duration is a number and a letter
     TS2769 No overload matches this call.
-      Type '"90 days"' is not assignable to type '`${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+      Type '"90 days"' is not assignable to type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
   a client is one connection, and workers need several
     TS2769 No overload matches this call.
-      Object literal may only specify known properties, and 'pool' does not exist in type '{ sql: PostgresJs; history?: `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.
+      Object literal may only specify known properties, and 'pool' does not exist in type '{ sql: PostgresJs; history?: `${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`; }'.

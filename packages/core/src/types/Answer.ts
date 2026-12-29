@@ -1,5 +1,5 @@
+import type { Duration } from "@priemskiyyy/noon";
 import type { Confirms } from "src/types/Confirms";
-import type { Duration } from "src/types/Duration";
 
 /** Whatever is said later names the id, and finds no message without it. */
 type Submitted<Confirming> = "never" extends Confirming
