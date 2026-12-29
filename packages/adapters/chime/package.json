@@ -41,7 +41,7 @@
     "expo-server-sdk": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "devDependencies": {
-    "@priemskiyyy/chime": "file:vendor/priemskiyyy-chime-0.1.0.tgz",
+    "@priemskiyyy/chime": "0.1.1",
     "@priemskiyyy/pong": "workspace:*",
     "@priemskiyyy/pong-expo": "workspace:*",
     "expo-server-sdk": "8.1.0"
