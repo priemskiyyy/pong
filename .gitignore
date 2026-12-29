@@ -13,6 +13,3 @@ dist/
 # Made from the types, each time the site is built.
 docs/reference/types/
 docs/.vitepress/cache/
-
-# Chime and this repository are not on npm yet.
-!packages/adapters/chime/vendor/*.tgz
