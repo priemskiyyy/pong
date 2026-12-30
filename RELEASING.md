@@ -16,7 +16,7 @@ The workflow looks at the tag, the version and the changelog, runs all checks, a
 
 A version that is on npm is never used again. A mistake gets a new one.
 
-As long as the versions begin with `0.`, a new middle number of `pong` needs a release of all that ask for it. They ask for `>=0.0.0 <0.1`, and `0.1.0` does not fit that.
+As long as the versions begin with `0.`, a new middle number of `pong` needs a release of all that ask for it. They ask for `>=0.2.0 <0.3`, and `0.3.0` does not fit that.
 
 ## The first time
 

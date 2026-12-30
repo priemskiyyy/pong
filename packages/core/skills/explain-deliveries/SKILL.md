@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to get a message from a commit to a provider, and how to find out what became of it, so that nobody guesses, nobody takes `submitted` for arrived, and nobody sends a second time what may have arrived."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.1.0"
+  library_version: "0.2.0"
 sources:
   - src/types/Outcome.ts
   - src/types/Explained.ts
@@ -399,4 +399,4 @@ Source: packages/adapters/postgres/README.md
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.1.0.
+Targets `@priemskiyyy/pong` 0.2.0.

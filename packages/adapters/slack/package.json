@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong-slack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Slack for Pong: one message in one channel, never twice, and not faster than Slack takes them.",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/pong": ">=0.1.0 <0.2",
+    "@priemskiyyy/pong": ">=0.2.0 <0.3",
     "@slack/web-api": "^7.0.1 || ^8.0.0"
   },
   "devDependencies": {
