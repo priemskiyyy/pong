@@ -114,8 +114,8 @@ importers:
   packages/adapters/chime:
     devDependencies:
       '@priemskiyyy/chime':
-        specifier: file:vendor/priemskiyyy-chime-0.1.0.tgz
-        version: file:packages/adapters/chime/vendor/priemskiyyy-chime-0.1.0.tgz(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))
+        specifier: 0.1.1
+        version: 0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))
       '@priemskiyyy/pong':
         specifier: workspace:*
         version: link:../../core
@@ -1055,11 +1055,10 @@ packages:
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
 
-  '@priemskiyyy/chime@file:packages/adapters/chime/vendor/priemskiyyy-chime-0.1.0.tgz':
-    resolution: {integrity: sha512-yho9n14PmdrkKKaYGvNKG3E2gKfgeCeC1Yy1dH7tmkzrfTkRzXGCO9Wmy60GnDchNFcNPRU0VvlcMRp9d2kmrg==, tarball: file:packages/adapters/chime/vendor/priemskiyyy-chime-0.1.0.tgz}
-    version: 0.1.0
+  '@priemskiyyy/chime@0.1.1':
+    resolution: {integrity: sha512-KGVkCARidkfRyF5jQh+aCyQwgtSLiNGmaP2D5UqGah40emo92Pu3NZiJkpK5jdAleUUqbMaprrHM1TOuCGNlDQ==}
     peerDependencies:
-      vitest: '>=4 <5'
+      vitest: '>=4 <6'
     peerDependenciesMeta:
       vitest:
         optional: true
@@ -4236,7 +4235,7 @@ snapshots:
 
   '@oxc-project/types@0.163.0': {}
 
-  '@priemskiyyy/chime@file:packages/adapters/chime/vendor/priemskiyyy-chime-0.1.0.tgz(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))':
+  '@priemskiyyy/chime@0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))':
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16))
 
