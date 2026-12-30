@@ -55,6 +55,8 @@ mkdirSync(artifacts, { recursive: true });
 
 const home = mkdtempSync(path.join(artifacts, "postgres-"));
 const data = path.join(home, "data");
+// The path of a socket has at most 103 characters on macOS. So it does not begin with the path of the repository, and not with TMPDIR, which can be long too.
+const sockets = mkdtempSync("/tmp/pong-");
 
 if (asRoot) {
   const owner = spawnSync("id", ["-u", "postgres"], { encoding: "utf8" });
@@ -68,11 +70,13 @@ if (asRoot) {
 
   const group = spawnSync("id", ["-g", "postgres"], { encoding: "utf8" });
 
-  chownSync(
-    home,
-    Number.parseInt(owner.stdout, 10),
-    Number.parseInt(group.stdout, 10),
-  );
+  for (const folder of [home, sockets]) {
+    chownSync(
+      folder,
+      Number.parseInt(owner.stdout, 10),
+      Number.parseInt(group.stdout, 10),
+    );
+  }
 }
 
 const find = (tool) => (bin === "" ? tool : path.join(bin, tool));
@@ -100,7 +104,7 @@ const server = (tool, args) => {
 
 // Durability settings are off: a test cluster is thrown away, and they make each commit wait for the disk.
 const settings = [
-  `-k ${home}`,
+  `-k ${sockets}`,
   "-c listen_addresses=''",
   // Every law has a database of its own.
   "-c max_connections=500",
@@ -151,7 +155,7 @@ try {
       stdio: "inherit",
       env: {
         ...process.env,
-        PGHOST: home,
+        PGHOST: sockets,
         PGUSER: "pong",
         PGDATABASE: "postgres",
         PONG_STORE: "postgres",
@@ -171,7 +175,9 @@ try {
     server("pg_ctl", ["-D", data, "-m", "fast", "-w", "stop"]);
   }
 } finally {
-  rmSync(home, { recursive: true, force: true });
+  for (const folder of [home, sockets]) {
+    rmSync(folder, { recursive: true, force: true });
+  }
 }
 
 process.exit(code);
