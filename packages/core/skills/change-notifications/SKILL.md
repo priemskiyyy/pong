@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach which changes lose messages that wait in the database under the old name and with the old data, and how to make each of them in a way that loses nothing."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.1.0"
+  library_version: "0.2.0"
 sources:
   - src/lock/compareLock.ts
   - src/testing/checkLock.ts
@@ -188,4 +188,4 @@ Source: src/lock/compareLock.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.1.0.
+Targets `@priemskiyyy/pong` 0.2.0.

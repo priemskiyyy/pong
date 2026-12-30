@@ -10,7 +10,7 @@ A channel hands a message to a provider and says what came back. Each package be
 | --------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | emails                      | [`@priemskiyyy/pong-resend`](./resend)                      | `resend` `^6.32.0`, and `@types/react` `*` for its types                                                                                        |
 | pushes                      | [`@priemskiyyy/pong-expo`](./expo)                          | `expo-server-sdk` `^5.0.0 \|\| ^6.0.0 \|\| ^7.0.0 \|\| ^8.0.0`                                                                                  |
-| pushes to an app with Chime | [`@priemskiyyy/pong-chime`](./chime)                        | `expo-server-sdk` `^5.0.0 \|\| ^6.0.0 \|\| ^7.0.0 \|\| ^8.0.0`, `@priemskiyyy/chime` `>=0.1.0 <0.3` and `@priemskiyyy/pong-expo` `>=0.1.0 <0.2` |
+| pushes to an app with Chime | [`@priemskiyyy/pong-chime`](./chime)                        | `expo-server-sdk` `^5.0.0 \|\| ^6.0.0 \|\| ^7.0.0 \|\| ^8.0.0`, `@priemskiyyy/chime` `>=0.1.0 <0.3` and `@priemskiyyy/pong-expo` `>=0.2.0 <0.3` |
 | SMS                         | [`@priemskiyyy/pong-twilio`](./twilio)                      | `twilio` `^5.0.0 \|\| ^6.0.0`                                                                                                                   |
 | messages in Slack           | [`@priemskiyyy/pong-slack`](./slack)                        | `@slack/web-api` `^7.0.1 \|\| ^8.0.0`                                                                                                           |
 | the inbox in your app       | [`@priemskiyyy/pong-react`](/guide/inbox)                   | `react` `>=18.0.0 <20`                                                                                                                          |
@@ -18,7 +18,7 @@ A channel hands a message to a provider and says what came back. Each package be
 | tracing                     | [`@priemskiyyy/pong-opentelemetry`](/running/opentelemetry) | `@opentelemetry/api` `^1.3.0`                                                                                                                   |
 | anything else               | [`channel()`](./your-own)                                   | whatever you call in `send`                                                                                                                     |
 
-All of them need `@priemskiyyy/pong` `>=0.1.0 <0.2`. The core needs nothing, and `effect` `>=4.2.0 <5` only for its Effect entry.
+All of them need `@priemskiyyy/pong` `>=0.2.0 <0.3`. The core needs nothing, and `effect` `>=4.2.0 <5` only for its Effect entry.
 
 ## What a provider can tell you
 

@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to hand a message to a provider and tell the truth about what came back, so that nobody gets it twice, nothing is lost without a word, and a dead address is deleted."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.1.0"
+  library_version: "0.2.0"
 sources:
   - src/types/ChannelOptions.ts
   - src/types/Answer.ts
@@ -495,4 +495,4 @@ Source: src/testing/channel/ChannelHarness.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.1.0.
+Targets `@priemskiyyy/pong` 0.2.0.

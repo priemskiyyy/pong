@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Typed notifications for a TypeScript server: described once, asked again right before sending, and explained afterwards.",
   "type": "module",
   "license": "MIT",

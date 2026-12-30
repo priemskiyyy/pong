@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong-postgres",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Postgres for Pong: notifications wait in the database of your app and commit with your own transaction. Takes a pool of pg, postgres.js or Drizzle.",
   "type": "module",
   "license": "MIT",
@@ -40,7 +40,7 @@
     "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/pong": ">=0.1.0 <0.2",
+    "@priemskiyyy/pong": ">=0.2.0 <0.3",
     "effect": ">=4.2.0 <5"
   },
   "peerDependenciesMeta": {

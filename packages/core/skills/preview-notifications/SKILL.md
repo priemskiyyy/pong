@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to look at the real words and the real times of a notification before anybody else does, so that no person gets a message that says undefined, that is empty, or that nobody has ever read in their language."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.1.0"
+  library_version: "0.2.0"
 sources:
   - src/development/development.ts
   - src/development/createPreview.ts
@@ -272,4 +272,4 @@ Source: src/cli/loadModule.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.1.0.
+Targets `@priemskiyyy/pong` 0.2.0.

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong-twilio",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "SMS for Pong with Twilio: one message, never twice, and a webhook that tells what became of it.",
   "type": "module",
   "license": "MIT",
@@ -35,7 +35,7 @@
     "lint:typescript": "tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
   },
   "peerDependencies": {
-    "@priemskiyyy/pong": ">=0.1.0 <0.2",
+    "@priemskiyyy/pong": ">=0.2.0 <0.3",
     "twilio": "^5.0.0 || ^6.0.0"
   },
   "devDependencies": {

@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/pong-chime",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Chime for Pong: pushes that open the right page of the app, written so that the app's own Chime can read them.",
   "type": "module",
   "license": "MIT",
@@ -36,8 +36,8 @@
   },
   "peerDependencies": {
     "@priemskiyyy/chime": ">=0.1.0 <0.3",
-    "@priemskiyyy/pong": ">=0.1.0 <0.2",
-    "@priemskiyyy/pong-expo": ">=0.1.0 <0.2",
+    "@priemskiyyy/pong": ">=0.2.0 <0.3",
+    "@priemskiyyy/pong-expo": ">=0.2.0 <0.3",
     "expo-server-sdk": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
   },
   "devDependencies": {
