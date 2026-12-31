@@ -24,8 +24,8 @@ importers:
         specifier: 0.1.1
         version: 0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))
       '@priemskiyyy/grant':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.2.0
+        version: 0.2.0
       '@priemskiyyy/trace':
         specifier: 0.1.1
         version: 0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))
@@ -241,8 +241,8 @@ importers:
         version: 4.2.1
     devDependencies:
       '@priemskiyyy/noon':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: 0.1.1
+        version: 0.1.1
 
   packages/react:
     dependencies:
@@ -1085,11 +1085,11 @@ packages:
       vitest:
         optional: true
 
-  '@priemskiyyy/grant@0.1.0':
-    resolution: {integrity: sha512-JBU1hjXT6xZW6eKZ1kygWo5eluOn/p3Nk5UXtwHvJlHwgHFdtwL6h73upEb/xRoGyY+j/aA57Sbsor4pc8oe8A==}
+  '@priemskiyyy/grant@0.2.0':
+    resolution: {integrity: sha512-FiTZKM3MQBe3VrrOd3yFDkPpLI9u93GCDig9ew2f3RVmYwejFAWXA+W3tSl1agL/PU2wvUirFLaIIr1H6foJXg==}
 
-  '@priemskiyyy/noon@0.1.0':
-    resolution: {integrity: sha512-rHITUgEl0jeWtN/AUNautT6VNV+BhIgRqTFNeL4x4sz7AA5exofj2BBAXVubmDwTdiVPrN/LSAA2UMtT0ypV2Q==}
+  '@priemskiyyy/noon@0.1.1':
+    resolution: {integrity: sha512-MCFaLB9t1GG/hC9xqoMhZSMyiQkGmYKXnfRGpyvoSiNbDOLHqJ6KPdG37vXRAKgOC/RQ4q8zJ5b3uZTPvkBWug==}
 
   '@priemskiyyy/trace@0.1.1':
     resolution: {integrity: sha512-QAC1B7TTypwkqyzm7XGKq7U9COXf8gLDa9YaArz5ARbQkILBtlOwHniK5QO7yhjsqJhJYbdcJIxsPmOdnC2F+A==}
@@ -4264,9 +4264,9 @@ snapshots:
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16))
 
-  '@priemskiyyy/grant@0.1.0': {}
+  '@priemskiyyy/grant@0.2.0': {}
 
-  '@priemskiyyy/noon@0.1.0': {}
+  '@priemskiyyy/noon@0.1.1': {}
 
   '@priemskiyyy/trace@0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))':
     optionalDependencies:

@@ -43,7 +43,7 @@
     "@effect/vitest": "4.2.1",
     "@eslint/js": "9.39.5",
     "@priemskiyyy/flare": "0.1.1",
-    "@priemskiyyy/grant": "0.1.0",
+    "@priemskiyyy/grant": "0.2.0",
     "@priemskiyyy/trace": "0.1.1",
     "@tanstack/intent": "0.5.7",
     "@tanstack/oracles": "0.0.9",
