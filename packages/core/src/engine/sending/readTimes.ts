@@ -2,13 +2,14 @@ import { is, noon } from "@priemskiyyy/noon";
 import { loadPeople } from "src/engine/people/loadPeople";
 import { CENTURY } from "src/engine/time/CENTURY";
 import { readClock } from "src/engine/time/readClock";
+import { isDate } from "src/engine/values/isDate";
 import type { At } from "src/types/At";
 import type { AppImplementation } from "src/types/internal/AppImplementation";
 import { PongError } from "src/utils/PongError";
 
 /** What it means in a zone. */
 const readAt = (at: At): ((now: number, zone: string) => number) => {
-  if (at instanceof Date) {
+  if (isDate(at)) {
     const moment = at.getTime();
 
     if (Number.isNaN(moment)) {
@@ -54,7 +55,7 @@ export const readTimes = async (
   const toTime = readAt(at);
 
   // A moment is the same for everybody, so nobody is asked where they are.
-  const known = at instanceof Date ? null : await loadPeople(app, who, people);
+  const known = isDate(at) ? null : await loadPeople(app, who, people);
 
   const findTime = (person: string, now: number) => {
     const zone = known?.get(person)?.zone ?? "UTC";
@@ -80,7 +81,7 @@ export const readTimes = async (
       });
     }
 
-    if (at instanceof Date) {
+    if (isDate(at)) {
       return time;
     }
 

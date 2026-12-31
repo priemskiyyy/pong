@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { secret } from "src/index";
 import { hello } from "src/laws/hello.fixture";
 import {
@@ -385,6 +386,34 @@ test("at nine on the day of the appointment, where each of them is", async () =>
     { at: new Date("2027-03-28T00:00:00Z"), address: tokyo.addresses.push[0] },
     { at: new Date("2027-03-28T07:00:00Z"), address: berlin.addresses.push[0] },
     { at: new Date("2027-03-28T13:00:00Z"), address: york.addresses.push[0] },
+  ]);
+});
+
+test("data and a date of another realm, as fetch gives them in a test with Jest", async () => {
+  const ticket = pong.notification({
+    ...hello,
+    data: { trip: z.object({ city: z.string() }) },
+    channels: { push: "now" },
+    content: ({ trip }) => ({ ...hello.content(), title: trip.city }),
+  });
+
+  const { notify, advance, outbox } = createTestPong(
+    pong.serve({ a: { ticket } }),
+    { now: noon, people: { user: [bob] } },
+  );
+
+  const trip = pretend<{ city: string }>(
+    runInNewContext('({ city: "Berlin" })'),
+  );
+
+  const two = new Date("2026-12-23T14:00:00Z");
+  const at = pretend<Date>(runInNewContext(`new Date(${two.getTime()})`));
+
+  await notify.a.ticket({ to: bob, trip }, { tx: "none", at });
+  await advance("3h");
+
+  expect(outbox.push).toMatchObject([
+    { at: two, content: { title: "Berlin" } },
   ]);
 });
 

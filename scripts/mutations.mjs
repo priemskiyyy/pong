@@ -636,6 +636,20 @@ export const mutations = [
     noticed: ["laws/sending", "laws/nights"],
   },
   {
+    bug: "data of another realm is no plain data",
+    file: `${engine}/values/isPlainObject.ts`,
+    before: "Object.getPrototypeOf(prototype) === null",
+    after: "prototype === Object.prototype",
+    noticed: ["laws/sending", "laws/nonsense"],
+  },
+  {
+    bug: "a date of another realm is no date",
+    file: `${engine}/values/isDate.ts`,
+    before: 'Object.prototype.toString.call(value) === "[object Date]"',
+    after: "value instanceof Date",
+    noticed: ["laws/sending", "laws/nonsense"],
+  },
+  {
     bug: "nobody looks whether there is such a day",
     file: `${engine}/sending/readTimes.ts`,
     before: "!is.day(day)",
