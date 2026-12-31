@@ -279,7 +279,7 @@ test("what was sealed stays out of the data, also if no version of today knows t
   const store = memory();
 
   await openDesk({ store }).notify.a.code(
-    { to: bob, title: "Hi", code: "4711" },
+    { to: bob, title: "Hi", code: "K4711" },
     none,
   );
 
@@ -303,7 +303,8 @@ test("what was sealed stays out of the data, also if no version of today knows t
   const { waiting } = await readOutbox(port);
 
   expect(waiting).toMatchObject([{ notification: "a.code", data: [{}] }]);
-  expect((await ask(port, "/outbox.json")).text).not.toMatch(/SEALED|4711/);
+  // The code has a letter that no random id has.
+  expect((await ask(port, "/outbox.json")).text).not.toMatch(/SEALED|K4711/);
 });
 
 test("a time that no clock comes back from is refused, and the page goes on", async () => {
