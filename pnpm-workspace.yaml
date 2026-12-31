@@ -15,6 +15,9 @@ allowBuilds:
 # same network run code (GHSA-p4f5-76q4-ffq7).
 overrides:
   vitepress>vite: 6.4.6
+  # Known holes in what the examples and the tools bring along.
+  "@types/jsdom>parse5": ^8.1.1
+  htmlparser2>domutils: ^4.1.2
 
 # Chime asks for vitest 4 in its testing entry, and nothing here uses that one.
 peerDependencyRules:
