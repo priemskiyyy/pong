@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach how to describe a notification once, so that a message can never go to somebody who may not see it, a secret can never show up on a lock screen, and what could go wrong is a type error with a sentence that says what to do."
   type: core
   library: "@priemskiyyy/pong"
-  library_version: "0.2.0"
+  library_version: "0.2.1"
 sources:
   - src/types/internal/NotificationOptions.ts
   - src/types/internal/ChannelUse.ts
@@ -472,4 +472,4 @@ Source: src/types/When.ts
 
 ## Version
 
-Targets `@priemskiyyy/pong` 0.2.0.
+Targets `@priemskiyyy/pong` 0.2.1.
