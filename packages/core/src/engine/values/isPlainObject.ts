@@ -9,5 +9,6 @@ export const isPlainObject = (value: unknown): value is Values => {
 
   const prototype: unknown = Object.getPrototypeOf(value);
 
-  return prototype === Object.prototype || prototype === null;
+  // Another realm, such as the one of `fetch` in a test with Jest, has an `Object.prototype` of its own.
+  return prototype === null || Object.getPrototypeOf(prototype) === null;
 };

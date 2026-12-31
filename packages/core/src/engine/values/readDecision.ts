@@ -1,3 +1,4 @@
+import { isDate } from "src/engine/values/isDate";
 import { isRecord } from "src/engine/values/isRecord";
 import type { Decision } from "src/types/Decision";
 
@@ -10,11 +11,7 @@ export const readDecision = (name: string, decision: unknown): Decision => {
       return { status };
     }
 
-    if (
-      status === "wait" &&
-      until instanceof Date &&
-      !Number.isNaN(until.getTime())
-    ) {
+    if (status === "wait" && isDate(until) && !Number.isNaN(until.getTime())) {
       return { status, until };
     }
   }

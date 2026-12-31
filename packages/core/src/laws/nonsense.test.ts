@@ -1,3 +1,4 @@
+import { runInNewContext } from "node:vm";
 import { HeldClock } from "src/engine/time/HeldClock";
 import {
   channel,
@@ -124,6 +125,25 @@ const sendWith = async (replaced: Partial<Code>) => {
 
 test("nothing is wrong: it is sent", async () => {
   for (const replaced of [{}, { open: async (sealed: string) => sealed }]) {
+    expect(await sendWith(replaced)).toMatchObject({
+      sent: 1,
+      heard: [],
+      outcome: { status: "submitted" },
+    });
+  }
+});
+
+test("what comes from another realm is what it is: it is sent", async () => {
+  const words = pretend<{ title: string }>(
+    runInNewContext('({ title: "Hello" })'),
+  );
+
+  const until = pretend<Date>(runInNewContext("new Date(0)"));
+
+  for (const replaced of [
+    { convert: () => words },
+    { before: () => pretend<Decision>({ status: "wait", until }) },
+  ]) {
     expect(await sendWith(replaced)).toMatchObject({
       sent: 1,
       heard: [],
