@@ -125,6 +125,9 @@ importers:
       '@priemskiyyy/pong-expo':
         specifier: workspace:*
         version: link:../expo
+      chime-next:
+        specifier: npm:@priemskiyyy/chime@0.2.0
+        version: '@priemskiyyy/chime@0.2.0(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))'
       expo-server-sdk:
         specifier: 8.1.0
         version: 8.1.0
@@ -1060,6 +1063,14 @@ packages:
 
   '@priemskiyyy/chime@0.1.1':
     resolution: {integrity: sha512-KGVkCARidkfRyF5jQh+aCyQwgtSLiNGmaP2D5UqGah40emo92Pu3NZiJkpK5jdAleUUqbMaprrHM1TOuCGNlDQ==}
+    peerDependencies:
+      vitest: '>=4 <6'
+    peerDependenciesMeta:
+      vitest:
+        optional: true
+
+  '@priemskiyyy/chime@0.2.0':
+    resolution: {integrity: sha512-Lepo+SixyS9mvq/CyQAPqBihblpuy9IMqBNJa+R9/dl6w7JogXiFk3H3KXh7CwS5wgnVfy/+43sTUII1Q+3OhA==}
     peerDependencies:
       vitest: '>=4 <6'
     peerDependenciesMeta:
@@ -4242,6 +4253,10 @@ snapshots:
   '@oxc-project/types@0.163.0': {}
 
   '@priemskiyyy/chime@0.1.1(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))':
+    optionalDependencies:
+      vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16))
+
+  '@priemskiyyy/chime@0.2.0(vitest@5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16)))':
     optionalDependencies:
       vitest: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(jsdom@27.4.0)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(jiti@2.6.1)(tsx@4.23.16))
 

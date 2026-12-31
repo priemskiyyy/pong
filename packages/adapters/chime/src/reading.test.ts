@@ -2,8 +2,9 @@ import { decodeEnvelope, notification } from "@priemskiyyy/chime/protocol";
 import { consent, memory, pages, Pong } from "@priemskiyyy/pong";
 import type { Page } from "@priemskiyyy/pong";
 import { startExpo } from "@priemskiyyy/pong-expo/testing";
+import * as next from "chime-next/protocol";
 import { chime } from "src/chime";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { z } from "zod";
 
 /** What the app on the phone gave to its own Chime, and the server to `pages()`. */
@@ -26,10 +27,12 @@ const ROOM = { id: "r1", name: "Secret plans", members: ["ann@acme.example"] };
 
 /** A real app that sends to a server like the one of Expo, with the real SDK in between. */
 const start = ({
+  write = chime,
   opens = () => app.room(ROOM),
   phones = ["bob"],
   text = "Look at this",
 }: {
+  write?: typeof chime;
   opens?: () => Page;
   phones?: string[];
   text?: string;
@@ -39,7 +42,7 @@ const start = ({
   const pong = new Pong({
     store: memory(),
     mode: "live",
-    channels: { push: chime({ client: server.client }) },
+    channels: { push: write({ client: server.client }) },
     people: {
       user: async (ids: string[]) =>
         ids.map((id) => ({
@@ -197,4 +200,45 @@ test("a long page leaves less room for the words, so that all of it fits into 4 
 
   expect(bytes.length).toBeLessThan(3_600);
   expect(body.length).toBeGreaterThan(100);
+});
+
+test("the server has Chime 0.1, and the app 0.2: the app reads the page", async () => {
+  const schemaOfNext = {
+    room: next.notification({
+      schema: z.object({ id: z.string() }),
+      actions: { open: { title: "Open", execution: "foreground" } },
+    }),
+  };
+
+  const { room } = pages(schemaOfNext, { room: ({ id }) => `/rooms/${id}` });
+  const { send, taken } = start({ opens: () => room(ROOM) });
+
+  await send(1);
+
+  const { data } = getOnly(taken);
+
+  expect(next.decodeEnvelope(schemaOfNext, `${data?.chime}`)).toMatchObject({
+    status: "valid",
+    notification: { type: "room", data: { id: "r1" } },
+  });
+});
+
+test("the server has Chime 0.2, and the app 0.1: the app reads the page", async () => {
+  const encodeEnvelope = vi.fn(next.encodeEnvelope);
+
+  vi.resetModules();
+  vi.doMock("@priemskiyyy/chime/protocol", () => ({ ...next, encodeEnvelope }));
+
+  const { chime: write } = await import("src/chime");
+  const { send, taken } = start({ write });
+
+  await send(1);
+
+  const { data } = getOnly(taken);
+
+  expect(encodeEnvelope).toHaveBeenCalledOnce();
+  expect(decodeEnvelope(schema, `${data?.chime}`)).toMatchObject({
+    status: "valid",
+    notification: { type: "room", data: { id: "r1" } },
+  });
 });

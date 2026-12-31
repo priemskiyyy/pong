@@ -44,6 +44,7 @@
     "@priemskiyyy/chime": "0.1.1",
     "@priemskiyyy/pong": "workspace:*",
     "@priemskiyyy/pong-expo": "workspace:*",
+    "chime-next": "npm:@priemskiyyy/chime@0.2.0",
     "expo-server-sdk": "8.1.0"
   },
   "keywords": [
