@@ -63,7 +63,7 @@
     }
   },
   "devDependencies": {
-    "@priemskiyyy/noon": "0.1.0"
+    "@priemskiyyy/noon": "0.1.1"
   },
   "keywords": [
     "notifications",
