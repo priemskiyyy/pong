@@ -1,5 +1,13 @@
 # Changelog
 
+## @priemskiyyy/pong 0.2.1 - 2026-12-31
+
+- Data and dates of another JavaScript realm are data and dates. A test in Jest runs in a realm of its own, so what `await response.json()` and `structuredClone()` give there comes from another one. A finished server is hardly affected, because it has one realm. Something of a class is refused as before.
+  - A notification refused such data with `INVALID_DATA`.
+  - `at` refused such a `Date` with `INVALID_DATA`, as a day that it does not know.
+  - A plugin that waits `until` such a `Date` was told that it has to answer, and was asked again later.
+  - An address from `people`, or the content that a channel makes, stopped the message when such an object was in it. `threw` told that, and nothing was sent.
+
 ## @priemskiyyy/pong 0.2.0 - 2026-12-30
 
 - **Breaking:** a time of the day has two digits for the hour: write `"08:00"` for `"8:00"` in `at` and `quietHours()`, or it does not compile. Times with one digit that are in your database are still read, as with a zero before them. A time that was sent before is stored as a moment, so nothing that waits changes.
